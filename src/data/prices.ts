@@ -6,6 +6,7 @@ export type PriceRow = {
   offerName: string;
   amount: string;
   currency: "USD" | "INR";
+  href?: string;
   markers?: string[];
 };
 

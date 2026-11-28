@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "./Breadcrumb.astro";
+import Marker from "./Marker.astro";
 import Markers from "./Markers.astro";
 import Plate from "./Plate.astro";
 import type { CaseStudy } from "../data/cases";
@@ -16,6 +17,15 @@ interface Props {
 
 const { study, parent } = Astro.props;
 const path = `${parent.href}/${study.slug}`;
+const depthMarker = "[NEED: 2-4 sentences per stage: situation, what I did, why]";
+const swatches: Record<string, string> = {
+  Requirements: "swatch-requirements",
+  Design: "swatch-design",
+  Build: "swatch-build",
+  Delivery: "swatch-delivery",
+  Maintenance: "swatch-maintenance",
+};
+const stageId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const extra = [
   breadcrumbNode([
     { name: parent.name, path: parent.href },
@@ -80,23 +90,34 @@ const extra = [
         </div>
       )
     }
-    {
-      study.trace && (
-        <div class="trace-strip" role="img" aria-label={study.trace.label}>
-          <div class="trace-bar"></div>
-          <p class="trace-caption">{study.trace.caption}</p>
-        </div>
-      )
-    }
+    <nav class="trace-nav" aria-label={study.trace?.label || "Stages"}>
+      <ol>
+        {
+          study.stages.map((stage, index) => (
+            <li>
+              <a href={`#stage-${stageId(stage.name)}`} data-trace-link>
+                <span class:list={["trace-seg", "swatch", swatches[stage.name] || "swatch-maintenance"]} aria-hidden="true" />
+                <span class="trace-name">{String(index + 1).padStart(2, "0")} {stage.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      {study.trace?.caption && <p class="trace-caption">{study.trace.caption}</p>}
+    </nav>
     <ol class="stages">
       {
-        study.stages.map((stage) => (
-          <li>
-            {stage.heading && <h2>{stage.heading}</h2>}
-            {!stage.heading && <h2>{stage.name}</h2>}
-            {stage.heading && <h3>{stage.name}</h3>}
+        study.stages.map((stage, index) => (
+          <li id={`stage-${stageId(stage.name)}`}>
+            {stage.heading && stage.heading !== stage.name && (
+              <p class="eyebrow">{String(index + 1).padStart(2, "0")} · {stage.name}</p>
+            )}
+            <h2>{stage.heading && stage.heading !== stage.name ? stage.heading : `${String(index + 1).padStart(2, "0")} · ${stage.name}`}</h2>
             {stage.body && <p>{stage.body}</p>}
             <Markers items={stage.markers} />
+            {study.slug === "workflow-backend-spring-boot" && (!stage.body || stage.body.length < 280) && (
+              <Marker text={depthMarker} />
+            )}
           </li>
         ))
       }

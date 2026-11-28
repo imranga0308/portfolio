@@ -127,6 +127,9 @@ const people: CaseStudy = {
   },
   notes: [
     {
+      markers: ["[NEED: one anonymised artefact, e.g. workflow diagram or migration checklist]"],
+    },
+    {
       text: "No code, data or internal figures appear on this page.",
       markers: ["[CONFIRM G1: entomo is fine with this description being public.]"],
     },

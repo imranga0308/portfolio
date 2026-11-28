@@ -4,12 +4,8 @@ import Entry from "../components/Entry.astro";
 import Marker from "../components/Marker.astro";
 import Markers from "../components/Markers.astro";
 import Quote from "../components/Quote.astro";
-import { across, branches, comparePayload, early, versions } from "../data/about";
+import { across, branches, early, versions } from "../data/about";
 import { DOMAIN } from "../config";
-import { jsonLdScript } from "../lib/schema";
-
-const options = comparePayload.order.map((id) => comparePayload.versions.find((version) => version.id === id)!);
-const payload = jsonLdScript(comparePayload);
 
 const profile = {
   "@type": "ProfilePage",
@@ -48,23 +44,17 @@ const profile = {
         <li><a href="#colleagues">Colleagues</a></li>
       </ul>
     </nav>
-
-    <form class="compare" data-compare hidden>
-      <div>
-        <label for="from-version">From version</label>
-        <select id="from-version" name="from">
-          {options.map((option) => <option value={option.id} selected={option.id === "3.0"}>{option.heading}</option>)}
-        </select>
-      </div>
-      <div>
-        <label for="to-version">To version</label>
-        <select id="to-version" name="to">
-          {options.map((option) => <option value={option.id} selected={option.id === "4.0"}>{option.heading}</option>)}
-        </select>
-      </div>
-    </form>
-    <div data-compare-live aria-live="polite"></div>
-    <script type="application/json" id="version-data" set:html={payload} />
+    <nav class="version-index" aria-label="Versions">
+      <ol>
+        <li><a href="#v4.0">4.0</a></li>
+        <li><a href="#v3.0">3.0</a></li>
+        <li><a href="#v2.0">2.0</a></li>
+        <li><a href="#v1.5">1.5</a></li>
+        <li><a href="#v1.0">1.0</a></li>
+        <li><a href="#v0.9">0.9</a></li>
+        <li><a href="#v0.1">0.1</a></li>
+      </ol>
+    </nav>
 
     <div class="changelog" id="career">
       {

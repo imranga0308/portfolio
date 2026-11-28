@@ -111,120 +111,39 @@ const graph = jsonLdScript(baseGraph(extraGraph));
         });
       }
 
-      type Part = { text: string; href?: string };
-      type Item = { tag: string; parts: Part[]; markers?: string[] };
-      type Version = { id: string; heading: string; items: Item[] };
-      type Payload = { order: string[]; versions: Version[]; across?: Version };
-
-      function tagClass(tag: string) {
-        return `tag tag-${tag.toLowerCase()}`;
-      }
-
-      function fillItem(parent: HTMLElement, item: Item) {
-        const p = document.createElement("p");
-        p.className = "entry";
-        const tag = document.createElement("span");
-        tag.className = tagClass(item.tag);
-        tag.textContent = item.tag;
-        p.append(tag, document.createTextNode(" "));
-        item.parts.forEach((part, index) => {
-          if (index > 0) p.append(document.createTextNode(" "));
-          if (part.href) {
-            const a = document.createElement("a");
-            a.href = part.href;
-            a.textContent = part.text;
-            p.append(a);
-          } else {
-            p.append(document.createTextNode(part.text));
-          }
-        });
-        parent.append(p);
-        (item.markers || []).forEach((text) => {
-          const note = document.createElement("p");
-          note.className = "marker";
-          note.setAttribute("role", "note");
-          note.textContent = text;
-          parent.append(note);
-        });
-      }
-
-      function initCompare() {
-        const form = document.querySelector("[data-compare]");
-        const dataEl = document.getElementById("version-data");
-        const live = document.querySelector("[data-compare-live]");
-        if (!(form instanceof HTMLFormElement) || !dataEl || !(live instanceof HTMLElement)) return;
-        const data = JSON.parse(dataEl.textContent || "{}") as Payload;
-        const fromSel = form.querySelector("[name=from]");
-        const toSel = form.querySelector("[name=to]");
-        if (!(fromSel instanceof HTMLSelectElement) || !(toSel instanceof HTMLSelectElement)) return;
-        const index = (id: string) => data.order.indexOf(id);
-
-        function render() {
-          let from = fromSel.value;
-          let to = toSel.value;
-          if (index(from) > index(to)) {
-            const swap = from;
-            from = to;
-            to = swap;
-            fromSel.value = from;
-            toSel.value = to;
-          }
-          const start = index(from);
-          const end = index(to);
-          const ids = data.order.slice(start + 1, end + 1);
-          live.replaceChildren();
-          const heading = document.createElement("h2");
-          heading.textContent = `From version ${from} to version ${to}`;
-          live.append(heading);
-          ids.forEach((id) => {
-            const version = data.versions.find((item) => item.id === id);
-            if (!version) return;
-            const h3 = document.createElement("h3");
-            h3.textContent = version.heading;
-            live.append(h3);
-            version.items.forEach((item) => fillItem(live, item));
+      function initTrace() {
+        const links = Array.from(document.querySelectorAll("[data-trace-link]"));
+        if (!links.length) return;
+        const setCurrent = (id: string) => {
+          links.forEach((node) => {
+            if (!(node instanceof HTMLAnchorElement)) return;
+            const on = node.getAttribute("href") === `#${id}`;
+            node.classList.toggle("is-current", on);
+            if (on) node.setAttribute("aria-current", "true");
+            else node.removeAttribute("aria-current");
           });
-          if (data.across && start <= index("2.0") && end >= index("3.0")) {
-            const h3 = document.createElement("h3");
-            h3.textContent = data.across.heading;
-            live.append(h3);
-            data.across.items.forEach((item) => fillItem(live, item));
-          }
-          const params = new URLSearchParams(window.location.search);
-          params.set("from", from);
-          params.set("to", to);
-          history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
-        }
-
-        const params = new URLSearchParams(window.location.search);
-        const fromQuery = params.get("from");
-        const toQuery = params.get("to");
-        if (fromQuery && data.order.includes(fromQuery)) fromSel.value = fromQuery;
-        if (toQuery && data.order.includes(toQuery)) toSel.value = toQuery;
-        form.hidden = false;
-        fromSel.addEventListener("change", render);
-        toSel.addEventListener("change", render);
-        render();
+        };
+        const sections = links
+          .map((node) => document.querySelector((node as HTMLAnchorElement).getAttribute("href") || ""))
+          .filter((node): node is HTMLElement => node instanceof HTMLElement);
+        if (!sections.length) return;
+        setCurrent(sections[0].id);
+        if (!("IntersectionObserver" in window)) return;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (visible?.target instanceof HTMLElement) setCurrent(visible.target.id);
+          },
+          { rootMargin: "-20% 0px -60% 0px", threshold: [0.15, 0.4] },
+        );
+        sections.forEach((section) => observer.observe(section));
       }
 
       initFlip();
       initCopy();
-      const compareRoot = document.querySelector("[data-compare]");
-      if (compareRoot) {
-        const start = () => initCompare();
-        if ("IntersectionObserver" in window) {
-          const anchor = document.getElementById("career") || compareRoot;
-          const observer = new IntersectionObserver((entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-              observer.disconnect();
-              start();
-            }
-          });
-          observer.observe(anchor);
-        } else {
-          start();
-        }
-      }
+      initTrace();
     </script>
   </body>
 </html>

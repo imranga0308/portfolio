@@ -10,31 +10,21 @@ import { homeStudies } from "../data/cases";
 
 const career = careerSegments();
 const mailto = `mailto:${EMAIL}?subject=Project%20enquiry`;
-const bring = [
+const proof = [
   {
-    stage: "Requirements",
-    swatch: "swatch-requirements",
+    href: "/work/workflow-backend-spring-boot",
+    title: "People 2.0",
     text: "I start from the requirements. For People 2.0, a revamp of legacy code, I took each workflow from requirements analysis through an impact assessment to a development plan before I built it.",
   },
   {
-    stage: "Design",
-    swatch: "swatch-design",
+    href: "/work/spring-boot-3-upgrade-case-study",
+    title: "Spring Boot upgrade proof of concept",
     text: "For the Spring Boot upgrade proof of concept, I began with a risk and impact assessment and passed the findings to the architecture discussions.",
   },
   {
-    stage: "Build",
-    swatch: "swatch-build",
-    text: "I write Java and Spring Boot services, REST APIs and SQL, and I refactor legacy code when it is in the way.",
-  },
-  {
-    stage: "Delivery",
-    swatch: "swatch-delivery",
-    text: "I plan the data migration and the go-live, and I check release readiness. People 2.0 went live in eight months, and I worked with QA, product, data engineering and Customer Success to get it there.",
-  },
-  {
-    stage: "Maintenance",
-    swatch: "swatch-maintenance",
-    text: "I pick up production support after go-live.",
+    href: "/work/temenos-t24-data-discovery",
+    title: "Temenos T24 data discovery",
+    text: "Research and development at Accutive FinTech on finding what is stored in Temenos T24 databases, across 113,000+ tables in the schema.",
   },
 ];
 ---
@@ -47,22 +37,40 @@ const bring = [
   ogAlt="Hand me the whole problem. I analyse it, build it, and take it live."
 >
   <div class="wrap">
-    <h1>
-      <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
-      <span class="keyword">Rangaswamy H, Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24.</span>
-    </h1>
-    <p class="lede">
-      I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. The product is People 2.0, a legacy revamp I worked on with stakeholders, QA, developers, product, data engineering and Customer Success. It is the first case study.
-    </p>
-    <div class="actions">
-      <a class="btn btn-ink" href="/work">See the career work</a>
-      <a href={mailto}>Email me</a>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>
+          <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
+          <span class="keyword">Rangaswamy H · Java backend developer · Spring Boot, SQL, Temenos T24 · Bengaluru</span>
+        </h1>
+        <p class="lede">
+          I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. The product is People 2.0, a legacy revamp I worked on with stakeholders, QA, developers, product, data engineering and Customer Success. It is the first case study.
+        </p>
+        <div class="actions">
+          <a class="btn btn-ink" href="/work">Case studies</a>
+          <a href="https://www.linkedin.com/in/rangaswamyh/">LinkedIn</a>
+          <a href="/services">Hire me for a project</a>
+        </div>
+        <Marker text="[NEED: Résumé (PDF). The file has not been supplied.]" />
+        <p class="meta hero-mail"><a href={mailto}>{EMAIL}</a></p>
+      </div>
+      <ol class="hero-index">
+        {
+          homeStudies.map((study, index) => (
+            <li>
+              <a href={study.href}>
+                <span class="hero-num">{String(index + 1).padStart(2, "0")}</span>
+                <span>{study.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </div>
-    <p class="meta hero-mail"><a href={mailto}>{EMAIL}</a></p>
 
     <section class="section">
       <h2>Where I've worked</h2>
-      <div class="career-grid" style={`--cols: ${career.columns}`}>
+      <div class="career-grid career-scale" style={`--cols: ${career.columns}`}>
         <div class="career-bar" aria-hidden="true">
           {career.segments.map((segment) => <span class:list={["seg", segment.outlined ? "outlined" : "solid"]} />)}
         </div>
@@ -81,7 +89,7 @@ const bring = [
           }
         </ol>
       </div>
-      <div class="section">
+      <div class="career-notes">
         <h3>Accutive FinTech, Software Engineer, June 2025 to now</h3>
         <p>Remote, for a California-based company</p>
         <Marker text="[CONFIRM: wording]" />
@@ -93,6 +101,31 @@ const bring = [
         <Marker text="[CONFIRM: module name]" />
         <p><a href="/about">The full career</a></p>
       </div>
+      <ol class="career-cards">
+        <li>
+          <p class="name">Safe Power Consultants</p>
+          <p>Before Java</p>
+          <p class="meta">December 2020 to March 2022</p>
+          <Marker text="[CONFIRM: say &quot;power systems&quot;? LinkedIn only says pre-Java career and an electrical and electronics background.]" />
+        </li>
+        <li>
+          <p class="name">entomo</p>
+          <p>Product Engineer, then Software Engineer, then Senior Software Engineer</p>
+          <p class="meta">April 2022 to May 2025, Bengaluru</p>
+          <p>
+            Product Engineer, then Software Engineer, then Senior Software Engineer. I worked on the Change Management module and other core modules, built the People 2.0 backend, tuned workflows and SQL, and led the Spring Boot upgrade proof of concept.
+          </p>
+          <Marker text="[CONFIRM: module name]" />
+        </li>
+        <li>
+          <p class="name">Accutive FinTech</p>
+          <p>Software Engineer</p>
+          <p class="meta">June 2025 to now</p>
+          <p>Remote, for a California-based company</p>
+          <Marker text="[CONFIRM: wording]" />
+          <p>Since July 2026 the main technical owner of the Temenos T24 data discovery research.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="section">
@@ -104,12 +137,6 @@ const bring = [
               <h3><a href={study.href}>{study.title}</a></h3>
               <p>{study.text}</p>
               <p class="meta">{study.meta}</p>
-              {study.href.endsWith("workflow-backend-spring-boot") && (
-                <div class="trace-strip" role="img" aria-label="8 months, requirements to go-live.">
-                  <div class="trace-bar" />
-                  <p class="trace-caption">8 months, requirements to go-live</p>
-                </div>
-              )}
             </li>
           ))
         }
@@ -117,21 +144,18 @@ const bring = [
       <p><a href="/work">All case studies</a></p>
     </section>
 
-    <section class="section section-tight">
+    <section class="section">
       <h2>What I bring</h2>
-      <div class="panel">
+      <ul class="proof">
         {
-          bring.map((item) => (
-            <div class="bring-row">
-              <span class:list={["swatch", item.swatch]} aria-hidden="true" />
-              <div>
-                <h3>{item.stage}</h3>
-                <p>{item.text}</p>
-              </div>
-            </div>
+          proof.map((item) => (
+            <li>
+              <a href={item.href}>{item.title}</a>
+              <p>{item.text}</p>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </section>
 
     <section class="section">

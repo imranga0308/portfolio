@@ -1,7 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Marker from "../../components/Marker.astro";
-import { G1 } from "../../data/prices";
+import PriceTable from "../../components/PriceTable.astro";
+import { G1, agentRows, careRows, sqlRows, upgradeRows, websiteRows, type PriceRow } from "../../data/prices";
+
+const starts: PriceRow[] = [
+  { ...upgradeRows[0], option: "Spring Boot 2 to 3 upgrade audit", price: "From $500", href: "/services/spring-boot-3-upgrade" },
+  { ...sqlRows[0], option: "Spring Boot SQL performance tuning", price: "From $450", href: "/services/sql-performance-tuning" },
+  { ...agentRows[0], option: "Java AI agent prototype", price: "From $700", href: "/services/java-ai-agents" },
+  { ...websiteRows[0], option: "Business website with on-page SEO", price: "From ₹40,000 ($900)", href: "/services/website-development-bangalore", markers: [] },
+  { ...careRows[0], option: "Monthly website care", price: "From ₹5,000 ($150) a month", href: "/services/website-care-and-seo" },
+];
 ---
 
 <Base
@@ -14,7 +23,10 @@ import { G1 } from "../../data/prices";
   <div class="wrap">
     <h1>Freelance Java and website services</h1>
     <p>Fixed prices once the scope is clear. Five services, each on its own page. Delivery times assume about 15 hours a week.</p>
+    <p>I work evenings India time: US East mornings, UK and EU afternoons.</p>
+    <Marker text="[CONFIRM hours: Ranga's real hours, and whether weekends are open]" />
     <Marker text={G1} />
+    <PriceTable caption="Starting prices" deliveryLabel="Delivery" rows={starts} />
     <ul class="service-lines">
       <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>
       <li><a href="/services/sql-performance-tuning">Spring Boot SQL performance tuning, from $450</a></li>
