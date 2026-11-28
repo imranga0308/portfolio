@@ -1,0 +1,77 @@
+---
+import previews from "../data/previews.json";
+
+interface Props {
+  id: "reva" | "jtn";
+  alt: string;
+  liveHref: string;
+  liveLabel: string;
+  caption?: string;
+  captionHref?: string;
+  heading?: "p" | "h2";
+  sizes?: string;
+}
+
+const {
+  id,
+  alt,
+  liveHref,
+  liveLabel,
+  caption,
+  captionHref,
+  heading = "p",
+  sizes = "(min-width: 720px) 460px, 100vw",
+} = Astro.props;
+
+const preview = previews[id];
+---
+
+<article class="plate-widget" data-plate>
+  {
+    caption && captionHref && (
+      <h3 class="plate-caption">
+        <a href={captionHref}>{caption}</a>
+      </h3>
+    )
+  }
+  <button class="btn" type="button" data-flip aria-pressed="false">Show how Google lists it</button>
+  <div class="face face-site">
+    <div class="plate-frame">
+      <picture>
+        <source media="(max-width: 719px)" type="image/avif" srcset={`/plates/${id}-390.avif`} />
+        <source media="(max-width: 719px)" type="image/webp" srcset={`/plates/${id}-390.webp`} />
+        <source
+          type="image/avif"
+          srcset={`/plates/${id}-640.avif 640w, /plates/${id}-960.avif 960w, /plates/${id}-1280.avif 1280w`}
+          sizes={sizes}
+        />
+        <source
+          type="image/webp"
+          srcset={`/plates/${id}-640.webp 640w, /plates/${id}-960.webp 960w, /plates/${id}-1280.webp 1280w`}
+          sizes={sizes}
+        />
+        <img
+          src={`/plates/${id}-960.webp`}
+          width="1280"
+          height="800"
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+  </div>
+  <p>
+    <a href={liveHref} target="_blank" rel="noopener">
+      {liveLabel}<span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  </p>
+  <div class="face face-google">
+    {heading === "h2" ? <h2 class="google-label">How Google shows this page today</h2> : <p class="google-label kicker">How Google shows this page today</p>}
+    <div class="g-preview">
+      <p class="g-address">{preview.address}</p>
+      <p class="g-title">{preview.title}</p>
+      <p class="g-desc">{preview.description}</p>
+    </div>
+  </div>
+</article>

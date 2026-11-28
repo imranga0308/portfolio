@@ -1,0 +1,33 @@
+---
+import Marker from "../../components/Marker.astro";
+import ServiceFrame from "../../components/ServiceFrame.astro";
+import { careRows } from "../../data/prices";
+---
+
+<ServiceFrame
+  title="Website Maintenance and SEO Care, Bangalore from ₹5,000"
+  description="Monthly website care: updates, backups, uptime checks and Search Console reviews, from ₹5,000 ($150) a month. No link building, no ranking promises."
+  path="/services/website-care-and-seo"
+  h1="Monthly website care and SEO"
+  crumb="Monthly website care"
+  ogAlt="Monthly website care and SEO, from INR 5,000 a month"
+  caption="Monthly care options"
+  deliveryLabel="Hours"
+  rows={careRows}
+  schemaName="Monthly website care and SEO"
+  serviceType="Website maintenance and on-page SEO care"
+  schemaDescription="Monthly website care: updates, backups, uptime checks and Search Console reviews."
+  catalogName="Monthly care options"
+  area="india"
+>
+  <Fragment slot="intro">
+    <p>
+      I keep a live site updated, backed up and in good shape for Google. It suits a site I built, or a small site that has been left alone. The first three months are a fixed term, then it runs month to month. I don't sell link building or promise a ranking.
+    </p>
+    <Marker text="[CONFIRM: that is the intended term]" />
+  </Fragment>
+  <h2>What is not included</h2>
+  <p>Redesigns, new shop features, running ads, and work beyond the hours (quoted separately).</p>
+  <h2>How to start</h2>
+  <p><a href="/contact">Email me the site address and what you want kept in shape</a>.</p>
+</ServiceFrame>

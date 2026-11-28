@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import Marker from "../../components/Marker.astro";
+import Plate from "../../components/Plate.astro";
+---
+
+<Base
+  title="Freelance Java and Website Work in Bengaluru | Rangaswamy H"
+  description="Outside my job I build business websites, take on fixed-price Java projects and run Java Talent Network, a community for Java developers."
+  path="/beyond"
+  ogFile="beyond"
+  ogAlt="Beyond the day job"
+>
+  <div class="wrap">
+    <h1>Beyond the day job</h1>
+    <p class="lede">
+      Outside work hours I build websites for small businesses, take on a few fixed-price Java projects, and run a community for Java developers.
+    </p>
+    <Marker text="[CONFIRM G1: moonlighting and IP clearance. Never name entomo or Accutive as a freelance client on any of these pages.]" />
+
+    <section class="section" id="websites">
+      <h2>Websites I've built</h2>
+      <div class="plates">
+        <Plate
+          id="reva"
+          alt="Screenshot of revapackaging.com. Headline: Paper and cotton, made to the same standard. Button: Start a project."
+          liveHref="https://revapackaging.com/"
+          liveLabel="Open revapackaging.com"
+          caption="Reva Packaging. A website for a Bengaluru maker of cotton and paper bags."
+          captionHref="/beyond/reva-packaging-website"
+        />
+        <Plate
+          id="jtn"
+          alt="Screenshot of javatalentnetwork.com. Headline: How Java Talent Network Works. Button: Follow."
+          liveHref="https://javatalentnetwork.com/"
+          liveLabel="Open javatalentnetwork.com"
+          caption="Java Talent Network. The website for the community I founded."
+          captionHref="/beyond/java-talent-network-website"
+        />
+      </div>
+      <ul class="service-lines">
+        <li><a href="/beyond/reva-packaging-website">Reva Packaging website</a></li>
+        <li><a href="/beyond/java-talent-network-website">Java Talent Network website</a></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Services</h2>
+      <ul class="service-lines">
+        <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>
+        <li><a href="/services/sql-performance-tuning">Spring Boot SQL performance tuning, from $450</a></li>
+        <li><a href="/services/website-development-bangalore">Business website with on-page SEO, from ₹40,000 or $900</a></li>
+        <li><a href="/services/website-care-and-seo">Monthly website care, from ₹5,000 or $150 a month</a></li>
+      </ul>
+      <p><a href="/services">All services and prices</a></p>
+    </section>
+
+    <section class="section">
+      <h2>Java Talent Network</h2>
+      <p>
+        A peer community for Java developers, which I founded in December 2025. The aim is a trusted space where Java developers can upskill, collaborate and find real opportunities.
+      </p>
+      <p><a href="/beyond/java-talent-network-community">Java Talent Network</a></p>
+    </section>
+  </div>
+</Base>

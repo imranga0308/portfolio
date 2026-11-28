@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import Marker from "../../components/Marker.astro";
+import Quote from "../../components/Quote.astro";
+import { breadcrumbNode } from "../../lib/schema";
+
+const path = "/beyond/java-talent-network-community";
+const extra = [
+  breadcrumbNode([
+    { name: "Beyond the day job", path: "/beyond" },
+    { name: "Java Talent Network", path },
+  ]),
+];
+---
+
+<Base
+  title="Java Talent Network: A Community for Java Developers"
+  description="Java Talent Network is the peer community for Java developers I founded in December 2025: mentorship, content and recruiter partnerships."
+  path={path}
+  ogFile="java-talent-network-community"
+  ogAlt="Java Talent Network"
+  extraGraph={extra}
+>
+  <article class="wrap">
+    <Breadcrumb items={[{ name: "Beyond the day job", href: "/beyond" }, { name: "Java Talent Network" }]} />
+    <h1>Java Talent Network</h1>
+    <p class="lede">
+      A peer community for Java developers, which I founded in December 2025. The aim is a trusted space where Java developers can upskill, collaborate and find real opportunities.
+    </p>
+    <h2>What I do</h2>
+    <p>I set the mission and the roadmap, run mentorship, curate content and talk to recruiters about partnerships.</p>
+    <h2>Size</h2>
+    <p>1000+ Java professionals.</p>
+    <Marker text="[CONFIRM: members, followers or subscribers]" />
+    <h2>Java Talent Radar</h2>
+    <Marker text="[NEED: one line on what the Java Talent Radar edition is and where to read it.]" />
+    <h2>Links</h2>
+    <ul class="service-lines">
+      <li>
+        <a href="https://javatalentnetwork.com/" target="_blank" rel="noopener">
+          javatalentnetwork.com<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li><a href="/beyond/java-talent-network-website">Java Talent Network website</a></li>
+    </ul>
+    <h2>For developers</h2>
+    <p>
+      Book a 1:1 clarity call on Topmate: <a href="https://topmate.io/rangaswamy_h">https://topmate.io/rangaswamy_h</a>. It is for Java developers who want feedback and clear next steps.
+    </p>
+    <Quote
+      text={'"His ability to articulate complex concepts clearly, help developers gain confidence, and build strong technical foundations."'}
+      person="Bala Muragan, Senior DevOps Engineer, entomo"
+      markers={["[CONFIRM: permission to quote]"]}
+    />
+  </article>
+</Base>

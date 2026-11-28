@@ -1,0 +1,162 @@
+---
+import Base from "../layouts/Base.astro";
+import Entry from "../components/Entry.astro";
+import Marker from "../components/Marker.astro";
+import Markers from "../components/Markers.astro";
+import Quote from "../components/Quote.astro";
+import { across, branches, comparePayload, early, versions } from "../data/about";
+import { DOMAIN } from "../config";
+import { jsonLdScript } from "../lib/schema";
+
+const options = comparePayload.order.map((id) => comparePayload.versions.find((version) => version.id === id)!);
+const payload = jsonLdScript(comparePayload);
+
+const profile = {
+  "@type": "ProfilePage",
+  "@id": `https://${DOMAIN}/about#page`,
+  url: `https://${DOMAIN}/about`,
+  name: "Java Developer Career Notes: entomo, Accutive | Rangaswamy H",
+  mainEntity: { "@id": `https://${DOMAIN}/#person` },
+  inLanguage: "en-IN",
+};
+
+---
+
+<Base
+  title="Java Developer Career Notes: entomo, Accutive | Rangaswamy H"
+  description="I studied electrical engineering and taught myself Java. Career notes: entomo, Accutive FinTech, and founding Java Talent Network."
+  path="/about"
+  ogFile="about"
+  ogAlt="I taught myself Java. These are the release notes."
+  pine={true}
+  extraGraph={[profile]}
+>
+  <article class="wrap about-voice">
+    <h1>I taught myself Java. These are the release notes.</h1>
+    <p class="lede">
+      Software Engineer at Accutive FinTech since June 2025, after three years at entomo in Bengaluru. I studied electrical engineering, and I started Java out of curiosity.
+    </p>
+    <p>Each version is a job or a stage of my career. The side branch at the end covers what I do outside the day job.</p>
+    <p>Download my CV (PDF)</p>
+    <Marker text="[CONFIRM: does Ranga want a CV link, and supply the file]" />
+    <Marker text="[NEED: a photo with alt text if Ranga wants one]" />
+
+    <nav class="jump" aria-label="On this page">
+      <ul>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#side-branch">Side branch</a></li>
+        <li><a href="#colleagues">Colleagues</a></li>
+      </ul>
+    </nav>
+
+    <form class="compare" data-compare hidden>
+      <div>
+        <label for="from-version">From version</label>
+        <select id="from-version" name="from">
+          {options.map((option) => <option value={option.id} selected={option.id === "3.0"}>{option.heading}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="to-version">To version</label>
+        <select id="to-version" name="to">
+          {options.map((option) => <option value={option.id} selected={option.id === "4.0"}>{option.heading}</option>)}
+        </select>
+      </div>
+    </form>
+    <div data-compare-live aria-live="polite"></div>
+    <script type="application/json" id="version-data" set:html={payload} />
+
+    <div class="changelog" id="career">
+      {
+        versions.map((version) => (
+          <section class="version" id={`v${version.id}`}>
+            <h2>
+              <span class="ver">{version.number}</span>
+              <span class="role">{version.role}</span>
+            </h2>
+            <Markers items={version.markers} />
+            {version.items.map((entry) => (
+              <Entry entry={entry} />
+            ))}
+          </section>
+        ))
+      }
+      <section class="version">
+        <h2>
+          <span class="ver">{across.number}</span>
+          <span class="role">{across.role}</span>
+        </h2>
+        {across.items.map((entry) => <Entry entry={entry} />)}
+      </section>
+      <section id="colleagues">
+        <h2>From colleagues</h2>
+        <div class="quotes">
+          <Quote
+            text={'"It\'s rare to find someone who is both technically strong and such a genuinely good human being."'}
+            person="Yogita Kotwal, Senior Software Engineer, entomo"
+          />
+          <Quote
+            text={'"Always willing to dive deep into complex technical issues until he finds the right solution."'}
+            person="Amit Krishna, Engineering Specialist (ex-SAP Labs)"
+          />
+          <Quote
+            text={'"His analytical approach was invaluable in translating product needs into high-quality technical implementations."'}
+            person="Salfani Nahri, Product Manager at entomo"
+            markers={["[CONFIRM: she worked on People 2.0, and permission to quote]"]}
+          />
+          <Quote
+            text={'"super reliable, sharp at what he does, and always willing to lend a hand."'}
+            person="Raghavendra S (Keysight)"
+          />
+        </div>
+        <Marker text="[CONFIRM: add a link to each person's LinkedIn recommendation, with permission, so a buyer can check it.]" />
+      </section>
+      {
+        early.map((version) => (
+          <section class="version" id={`v${version.id}`}>
+            <h2>
+              <span class="ver">{version.number}</span>
+              <span class="role">{version.role}</span>
+            </h2>
+            <Markers items={version.markers} />
+            {version.items.map((entry) => (
+              <Entry entry={entry} />
+            ))}
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="side" id="side-branch">
+      <h2>Side branch: beyond the day job</h2>
+      {
+        branches.map((version) => (
+          <section class="version">
+            <h2>
+              <span class="ver">{version.number}</span>
+              <span class="role">{version.role}</span>
+            </h2>
+            {version.items.map((entry) => (
+              <Entry entry={entry} />
+            ))}
+          </section>
+        ))
+      }
+      <Marker text="[CONFIRM: AI agent work with Spring AI or LangChain4j appears in the freelance profile but not on LinkedIn. Add a branch 1.2 line only if Ranga wants it shown.]" />
+    </div>
+
+    <section class="section">
+      <h2>Skills</h2>
+      <p>
+        Java, Spring Boot, REST APIs, microservices, JDBC, SQL, Oracle, SQL Server, Maven, Liquibase, Apache MetaModel, Temenos T24, GitHub, performance optimisation, technical leadership, mentoring, web development, SEO.
+      </p>
+      <Marker text="[CONFIRM: Google Cloud Run and Google Gemini are on LinkedIn as skills. Add them here only if Ranga wants them shown.]" />
+    </section>
+
+    <section class="section">
+      <h2>Want to talk?</h2>
+      <p>Email me, or book a clarity call if you're a Java developer who wants feedback.</p>
+      <p><a href="/contact">Contact</a></p>
+    </section>
+  </article>
+</Base>

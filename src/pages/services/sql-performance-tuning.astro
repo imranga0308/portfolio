@@ -1,0 +1,39 @@
+---
+import Marker from "../../components/Marker.astro";
+import ServiceFrame from "../../components/ServiceFrame.astro";
+import { inrCard, sqlRows } from "../../data/prices";
+---
+
+<ServiceFrame
+  title="Spring Boot SQL Performance Tuning from $450 | Rangaswamy H"
+  description="Slow-query review and tuning for Java and Spring Boot systems, working from slow-query logs and execution plans, with before and after timings. From $450."
+  path="/services/sql-performance-tuning"
+  h1="Spring Boot SQL performance tuning"
+  crumb="SQL and Spring Boot performance"
+  ogAlt="Spring Boot SQL performance tuning, from $450"
+  caption="SQL performance options"
+  deliveryLabel="Delivery"
+  rows={sqlRows}
+  schemaName="Spring Boot SQL performance tuning"
+  serviceType="SQL and Spring Boot performance tuning"
+  schemaDescription="Slow-query review and tuning for Java and Spring Boot systems, with before and after timings."
+  catalogName="SQL performance options"
+  area="world"
+>
+  <p slot="intro">
+    I start from evidence, such as a slow-query log or an execution plan, change only what that shows, and give you before and after timings.
+  </p>
+  <p>Price in INR:</p>
+  <Marker text={inrCard} />
+  <h2>What is not included</h2>
+  <p>A full schema redesign, sharding, moving to a new database.</p>
+  <h2>Questions</h2>
+  <h3>What have you tuned before?</h3>
+  <p>
+    Workflow and SQL optimisation across a Java and Spring Boot backend at my job.
+    <a href="/work/spring-boot-sql-performance-tuning">Faster Backends</a>
+  </p>
+  <Marker text="[NEED: one before and after figure, see launch gate G6.]" />
+  <h2>How to start</h2>
+  <p><a href="/contact">Email me the slow query or endpoint and what is hurting</a>.</p>
+</ServiceFrame>

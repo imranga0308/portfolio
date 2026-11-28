@@ -1,0 +1,52 @@
+---
+import Marker from "../../components/Marker.astro";
+import ServiceFrame from "../../components/ServiceFrame.astro";
+import { inrCard, upgradeRows } from "../../data/prices";
+---
+
+<ServiceFrame
+  title="Spring Boot 2 to 3 Upgrade Audit from $500 | Rangaswamy H"
+  description="Fixed-price audit for moving a Spring Boot 2.x codebase to 3.x: breaking changes, a day-by-day plan and a fixed quote in 7 days. Java developer, Bengaluru."
+  path="/services/spring-boot-3-upgrade"
+  h1="Spring Boot 2 to 3 upgrade audit"
+  crumb="Spring Boot 2 to 3 upgrade"
+  ogAlt="Spring Boot 2 to 3 upgrade audit, from $500"
+  caption="Spring Boot upgrade options"
+  deliveryLabel="Delivery"
+  rows={upgradeRows}
+  schemaName="Spring Boot 2 to 3 upgrade audit and migration"
+  serviceType="Spring Boot 2.x to 3.x migration"
+  schemaDescription="Audit of a Spring Boot 2.x codebase with a day-by-day plan and a fixed price, optionally followed by the upgrade of one or more modules."
+  catalogName="Spring Boot upgrade options"
+  area="world"
+>
+  <Fragment slot="intro">
+    <p>
+      Spring Boot 2.x is out of open-source support. I start with an audit of your code, and I don't quote a full migration from a job post alone. Spring Boot 4.x is now the current release line, so the audit also recommends a target version that fits your support window and Java version, and says why.
+    </p>
+    <Marker text="[CONFIRM: Ranga is comfortable scoping 3.x and 4.x targets.]" />
+  </Fragment>
+  <p>Price in INR:</p>
+  <Marker text={inrCard} />
+  <h2>What is included</h2>
+  <p>
+    The written audit, the plan and the fixed quote. Typical breaking changes are the javax to jakarta move, Spring Security configuration and Hibernate changes.
+  </p>
+  <Marker text="[CONFIRM: wording of the typical list]" />
+  <h2>What is not included</h2>
+  <p>Rewriting your product, moving off Spring, and work that is not in the written audit.</p>
+  <h2>Questions</h2>
+  <h3>Why start with an audit?</h3>
+  <p>So you see the risk and a fixed price before you commit to the whole upgrade.</p>
+  <h3>Have you done this before?</h3>
+  <p>
+    I led a proof of concept for an upgrade at my job, and I say so before we start. The public sample upgrade is
+    <a href="/work/spring-boot-3-upgrade-case-study">Spring Boot upgrade proof of concept</a>.
+  </p>
+  <Marker text="[NEED: link to the public sample upgrade repo]" />
+  <h2>How to start</h2>
+  <p><a href="/contact">Email me the version of your code and what is hurting</a>. I reply with a first piece of work and a fixed price.</p>
+  <p>Java, Spring Boot, Spring Security, Hibernate, Maven, JDBC, SQL, REST APIs.</p>
+  <Marker text="[CONFIRM: Spring Security and Hibernate as named skills. LinkedIn lists Java, Spring Boot, REST APIs, JDBC, SQL, Maven.]" />
+  <p>Proof: <a href="/work/spring-boot-3-upgrade-case-study">Spring Boot upgrade proof of concept</a></p>
+</ServiceFrame>

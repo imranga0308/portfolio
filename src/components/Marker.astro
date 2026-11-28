@@ -1,0 +1,15 @@
+---
+import { SITE_MODE } from "../config";
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+if (SITE_MODE === "production") {
+  throw new Error(`Production build blocked by marker: ${text}`);
+}
+---
+
+<p class="marker" role="note">{text}</p>

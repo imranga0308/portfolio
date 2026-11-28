@@ -1,0 +1,15 @@
+---
+import CaseStudy from "../../components/CaseStudy.astro";
+import { withNeighbours, workCases } from "../../data/cases";
+
+export function getStaticPaths() {
+  return withNeighbours(workCases).map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+---
+
+<CaseStudy study={study} parent={{ href: "/work", name: "Work" }} />

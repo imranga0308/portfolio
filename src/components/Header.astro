@@ -1,0 +1,38 @@
+---
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/beyond", label: "Beyond the day job" },
+  { href: "/contact", label: "Contact" },
+];
+
+function current(href: string) {
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={current(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-cta"><a class="btn btn-ink" href="/contact">Contact me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

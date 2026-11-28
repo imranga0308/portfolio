@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import { homeStudies } from "../../data/cases";
+
+const listed = homeStudies.filter((study) => !study.href.endsWith("spring-boot-sql-performance-tuning"));
+const dates: Record<string, string> = {
+  "/work/workflow-backend-spring-boot": "entomo, Bengaluru. 8 months, requirements to go-live.",
+  "/work/spring-boot-3-upgrade-case-study": "entomo, Bengaluru.",
+  "/work/temenos-t24-data-discovery": "Accutive FinTech, since July 2026.",
+};
+---
+
+<Base
+  title="Java Backend Case Studies: Spring Boot, SQL and T24"
+  description="Four backend case studies from entomo and Accutive FinTech: People 2.0, a Spring Boot upgrade proof of concept, Temenos T24 data discovery and SQL tuning."
+  path="/work"
+  ogFile="work"
+  ogAlt="Work"
+>
+  <div class="wrap">
+    <h1>Work</h1>
+    <p class="lede">
+      Backend projects from my jobs at entomo and Accutive FinTech. Each one follows the same stages, from requirements to what happened after go-live.
+    </p>
+    <ul class="work-list">
+      {
+        listed.map((study) => (
+          <li class="work-row">
+            <h2><a href={study.href}>{study.title}</a></h2>
+            <p>{study.text}</p>
+            <p class="meta">{dates[study.href]}</p>
+            {study.href.endsWith("workflow-backend-spring-boot") && (
+              <div class="trace-strip" role="img" aria-label="8 months, requirements to go-live.">
+                <div class="trace-bar" />
+                <p class="trace-caption">8 months, requirements to go-live</p>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <section class="section">
+      <hr class="rule" />
+      <h2 class="h-sub">Beyond the day job</h2>
+      <p>Websites I've built outside work. They are on their own pages because they are a different kind of work.</p>
+      <ul class="service-lines">
+        <li><a href="/beyond/reva-packaging-website">Reva Packaging website</a></li>
+        <li><a href="/beyond/java-talent-network-website">Java Talent Network website</a></li>
+      </ul>
+      <p><a href="/beyond">All of Beyond the day job</a></p>
+    </section>
+  </div>
+</Base>

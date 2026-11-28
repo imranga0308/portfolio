@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Marker from "../components/Marker.astro";
+import { EMAIL } from "../config";
+
+const mailto = `mailto:${EMAIL}?subject=Project%20enquiry`;
+---
+
+<Base
+  title="Contact Rangaswamy H | Java Developer in Bengaluru"
+  description="Email me about a Spring Boot upgrade, SQL tuning, a website or ongoing care. Java developers can book a 1:1 clarity call on Topmate."
+  path="/contact"
+  ogFile="contact"
+  ogAlt="Tell me what you're building"
+>
+  <div class="wrap">
+    <h1>Tell me what you're building</h1>
+    <p class="lede">Write a few lines about the problem and I'll reply and say whether I'm the right person for it.</p>
+
+    <section class="section">
+      <h2>Hiring me for a project</h2>
+      <p>
+        Email: <a href={mailto}>{EMAIL}</a>
+      </p>
+      <p>
+        <button class="btn" type="button" data-copy={EMAIL}>Copy address</button>
+      </p>
+      <p id="copy-status" aria-live="polite"></p>
+      <p>I reply within</p>
+      <Marker text="[NEED: N]" />
+      <p>working days.</p>
+      <p>WhatsApp or a call for Bengaluru businesses:</p>
+      <Marker text="[NEED: number, if Ranga wants to publish one]" />
+      <p>What to include: the Spring Boot version or the site address, how big it is, and what is hurting.</p>
+      <p>Hours: I work evenings India time. That is US East mornings and UK and EU afternoons.</p>
+      <Marker text="[CONFIRM hours: Ranga's real hours, and whether weekends are open]" />
+      <p>Bengaluru daytime calls:</p>
+      <Marker text="[NEED: which slots, if any]" />
+    </section>
+
+    <section class="section">
+      <h2>Hiring for a role?</h2>
+      <Marker text={'[CONFIRM: is Ranga open to hearing about full-time roles? If yes: "Message me on LinkedIn." with the link. If not, delete this block.]'} />
+    </section>
+
+    <section class="section">
+      <h2>Not hiring, just a Java developer?</h2>
+      <p>
+        Book a 1:1 clarity call on Topmate: <a href="https://topmate.io/rangaswamy_h">https://topmate.io/rangaswamy_h</a>. It is for Java developers who want feedback and clear next steps.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Elsewhere</h2>
+      <ul class="service-lines">
+        <li><a href="https://www.linkedin.com/in/rangaswamyh/">LinkedIn</a></li>
+        <li><a href="https://github.com/imranga0308">GitHub</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>

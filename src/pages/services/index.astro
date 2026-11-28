@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import Marker from "../../components/Marker.astro";
+import { G1 } from "../../data/prices";
+---
+
+<Base
+  title="Java and Website Services with Fixed Prices | Rangaswamy H"
+  description="Five fixed-price services: Spring Boot upgrade audits, SQL tuning, Java AI agent prototypes, business websites with SEO and monthly care. USD and INR."
+  path="/services"
+  ogFile="services"
+  ogAlt="Freelance Java and website services"
+>
+  <div class="wrap">
+    <h1>Freelance Java and website services</h1>
+    <p>Fixed prices once the scope is clear. Five services, each on its own page. Delivery times assume about 15 hours a week.</p>
+    <Marker text={G1} />
+    <ul class="service-lines">
+      <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>
+      <li><a href="/services/sql-performance-tuning">Spring Boot SQL performance tuning, from $450</a></li>
+      <li><a href="/services/java-ai-agents">Java AI agent prototype, from $700</a></li>
+      <li><a href="/services/website-development-bangalore">Business website with on-page SEO, from ₹40,000 or $900</a></li>
+      <li><a href="/services/website-care-and-seo">Monthly website care, from ₹5,000 or $150 a month</a></li>
+    </ul>
+    <Marker text="[NEED: an INR price card for the Java services, if Indian buyers should see them. The profiles file only has INR prices for websites and care.]" />
+
+    <section class="section">
+      <h2>How I handle your code and data</h2>
+      <p>No code, data or names from any client are published without your written yes.</p>
+      <Marker text="[CONFIRM: Ranga agrees to this line.]" />
+    </section>
+    <section class="section">
+      <h2>Availability</h2>
+      <Marker text="[NEED: hours per week, how many engagements at a time, and the earliest start date.]" />
+    </section>
+    <section class="section">
+      <h2>Terms</h2>
+      <Marker text="[NEED: milestone split (for example half and half, only if Ranga agrees), who invoices and in which currency, who owns the code on payment, and whether an NDA is welcome.]" />
+      <p>Payments go through milestones.</p>
+      <Marker text="[CONFIRM: show the hourly rate only on request, or on a retainer page.]" />
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,230 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_MODE, canonical } from "../config";
+import { baseGraph, jsonLdScript } from "../lib/schema";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogFile: string;
+  ogAlt: string;
+  ogType?: "website" | "article";
+  pine?: boolean;
+  robots?: string;
+  extraGraph?: object[];
+}
+
+const {
+  title,
+  description,
+  path,
+  ogFile,
+  ogAlt,
+  ogType = "website",
+  pine = false,
+  robots,
+  extraGraph = [],
+} = Astro.props;
+
+const url = canonical(path);
+const image = canonical(`/og/${ogFile}.jpg`);
+const robotsContent = robots ?? (SITE_MODE === "staging" ? "noindex, nofollow" : "index, follow");
+const graph = jsonLdScript(baseGraph(extraGraph));
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/antonio-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Rangaswamy H" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <script type="application/ld+json" set:html={graph} />
+  </head>
+  <body class:list={[{ "page-pine": pine }]}>
+    <Header path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      function initFlip() {
+        document.querySelectorAll("[data-flip]").forEach((node) => {
+          const btn = node as HTMLButtonElement;
+          btn.addEventListener("click", () => {
+            const root = btn.closest("[data-plate]");
+            if (!root) return;
+            const next = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(next));
+            btn.textContent = next ? "Show the site" : "Show how Google lists it";
+            root.classList.toggle("show-google", next);
+          });
+        });
+      }
+
+      function initCopy() {
+        const btn = document.querySelector("[data-copy]");
+        if (!(btn instanceof HTMLButtonElement)) return;
+        const live = document.getElementById("copy-status");
+        btn.addEventListener("click", async () => {
+          const value = btn.getAttribute("data-copy") || "";
+          try {
+            await navigator.clipboard.writeText(value);
+          } catch {
+            const input = document.createElement("textarea");
+            input.value = value;
+            input.setAttribute("readonly", "");
+            input.style.position = "absolute";
+            input.style.left = "-9999px";
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand("copy");
+            input.remove();
+          }
+          if (live) {
+            live.textContent = "";
+            live.textContent = "Copied";
+          }
+        });
+      }
+
+      type Part = { text: string; href?: string };
+      type Item = { tag: string; parts: Part[]; markers?: string[] };
+      type Version = { id: string; heading: string; items: Item[] };
+      type Payload = { order: string[]; versions: Version[]; across?: Version };
+
+      function tagClass(tag: string) {
+        return `tag tag-${tag.toLowerCase()}`;
+      }
+
+      function fillItem(parent: HTMLElement, item: Item) {
+        const p = document.createElement("p");
+        p.className = "entry";
+        const tag = document.createElement("span");
+        tag.className = tagClass(item.tag);
+        tag.textContent = item.tag;
+        p.append(tag, document.createTextNode(" "));
+        item.parts.forEach((part, index) => {
+          if (index > 0) p.append(document.createTextNode(" "));
+          if (part.href) {
+            const a = document.createElement("a");
+            a.href = part.href;
+            a.textContent = part.text;
+            p.append(a);
+          } else {
+            p.append(document.createTextNode(part.text));
+          }
+        });
+        parent.append(p);
+        (item.markers || []).forEach((text) => {
+          const note = document.createElement("p");
+          note.className = "marker";
+          note.setAttribute("role", "note");
+          note.textContent = text;
+          parent.append(note);
+        });
+      }
+
+      function initCompare() {
+        const form = document.querySelector("[data-compare]");
+        const dataEl = document.getElementById("version-data");
+        const live = document.querySelector("[data-compare-live]");
+        if (!(form instanceof HTMLFormElement) || !dataEl || !(live instanceof HTMLElement)) return;
+        const data = JSON.parse(dataEl.textContent || "{}") as Payload;
+        const fromSel = form.querySelector("[name=from]");
+        const toSel = form.querySelector("[name=to]");
+        if (!(fromSel instanceof HTMLSelectElement) || !(toSel instanceof HTMLSelectElement)) return;
+        const index = (id: string) => data.order.indexOf(id);
+
+        function render() {
+          let from = fromSel.value;
+          let to = toSel.value;
+          if (index(from) > index(to)) {
+            const swap = from;
+            from = to;
+            to = swap;
+            fromSel.value = from;
+            toSel.value = to;
+          }
+          const start = index(from);
+          const end = index(to);
+          const ids = data.order.slice(start + 1, end + 1);
+          live.replaceChildren();
+          const heading = document.createElement("h2");
+          heading.textContent = `From version ${from} to version ${to}`;
+          live.append(heading);
+          ids.forEach((id) => {
+            const version = data.versions.find((item) => item.id === id);
+            if (!version) return;
+            const h3 = document.createElement("h3");
+            h3.textContent = version.heading;
+            live.append(h3);
+            version.items.forEach((item) => fillItem(live, item));
+          });
+          if (data.across && start <= index("2.0") && end >= index("3.0")) {
+            const h3 = document.createElement("h3");
+            h3.textContent = data.across.heading;
+            live.append(h3);
+            data.across.items.forEach((item) => fillItem(live, item));
+          }
+          const params = new URLSearchParams(window.location.search);
+          params.set("from", from);
+          params.set("to", to);
+          history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = params.get("from");
+        const toQuery = params.get("to");
+        if (fromQuery && data.order.includes(fromQuery)) fromSel.value = fromQuery;
+        if (toQuery && data.order.includes(toQuery)) toSel.value = toQuery;
+        form.hidden = false;
+        fromSel.addEventListener("change", render);
+        toSel.addEventListener("change", render);
+        render();
+      }
+
+      initFlip();
+      initCopy();
+      const compareRoot = document.querySelector("[data-compare]");
+      if (compareRoot) {
+        const start = () => initCompare();
+        if ("IntersectionObserver" in window) {
+          const anchor = document.getElementById("career") || compareRoot;
+          const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect();
+              start();
+            }
+          });
+          observer.observe(anchor);
+        } else {
+          start();
+        }
+      }
+    </script>
+  </body>
+</html>

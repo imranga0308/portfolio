@@ -1,0 +1,193 @@
+---
+import Base from "../layouts/Base.astro";
+import Marker from "../components/Marker.astro";
+import Markers from "../components/Markers.astro";
+import Plate from "../components/Plate.astro";
+import Quote from "../components/Quote.astro";
+import { EMAIL } from "../config";
+import { careerSegments } from "../lib/career";
+import { homeStudies } from "../data/cases";
+
+const career = careerSegments();
+const mailto = `mailto:${EMAIL}?subject=Project%20enquiry`;
+const bring = [
+  {
+    stage: "Requirements",
+    swatch: "swatch-requirements",
+    text: "I start from the requirements. For People 2.0, a revamp of legacy code, I took each workflow from requirements analysis through an impact assessment to a development plan before I built it.",
+  },
+  {
+    stage: "Design",
+    swatch: "swatch-design",
+    text: "For the Spring Boot upgrade proof of concept, I began with a risk and impact assessment and passed the findings to the architecture discussions.",
+  },
+  {
+    stage: "Build",
+    swatch: "swatch-build",
+    text: "I write Java and Spring Boot services, REST APIs and SQL, and I refactor legacy code when it is in the way.",
+  },
+  {
+    stage: "Delivery",
+    swatch: "swatch-delivery",
+    text: "I plan the data migration and the go-live, and I check release readiness. People 2.0 went live in eight months, and I worked with QA, product, data engineering and Customer Success to get it there.",
+  },
+  {
+    stage: "Maintenance",
+    swatch: "swatch-maintenance",
+    text: "I pick up production support after go-live.",
+  },
+];
+---
+
+<Base
+  title="Java Backend Developer in Bengaluru: Spring Boot and SQL"
+  description="Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24 work at entomo and Accutive FinTech, plus websites and fixed-price Java projects."
+  path="/"
+  ogFile="home"
+  ogAlt="Hand me the whole problem. I analyse it, build it, and take it live."
+>
+  <div class="wrap">
+    <h1>
+      <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
+      <span class="keyword">Rangaswamy H, Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24.</span>
+    </h1>
+    <p class="lede">
+      I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. The product is People 2.0, a legacy revamp I worked on with stakeholders, QA, developers, product, data engineering and Customer Success. It is the first case study.
+    </p>
+    <div class="actions">
+      <a class="btn btn-ink" href="/work">See the career work</a>
+      <a href={mailto}>Email me</a>
+    </div>
+    <p><a href={mailto}>{EMAIL}</a></p>
+
+    <section class="section">
+      <h2>Where I've worked</h2>
+      <div class="career-grid" style={`--cols: ${career.columns}`}>
+        <div class="career-bar" aria-hidden="true">
+          {career.segments.map((segment) => <span class:list={["seg", segment.outlined ? "outlined" : "solid"]} />)}
+        </div>
+        <ol class="career-labels">
+          {
+            career.segments.map((segment) => (
+              <li>
+                {segment.narrow && <span class="leader" aria-hidden="true" />}
+                <p class="name">{segment.name}</p>
+                {segment.outlined && <p class="meta">{segment.detail}</p>}
+                <p class="meta">{segment.dates}</p>
+                <Markers items={segment.markers} />
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="section">
+        <h3>Accutive FinTech, Software Engineer, June 2025 to now</h3>
+        <p>Remote, for a California-based company</p>
+        <Marker text="[CONFIRM: wording]" />
+        <p>Since July 2026 the main technical owner of the Temenos T24 data discovery research.</p>
+        <h3>entomo, Bengaluru, April 2022 to May 2025</h3>
+        <p>
+          Product Engineer, then Software Engineer, then Senior Software Engineer. I worked on the Change Management module and other core modules, built the People 2.0 backend, tuned workflows and SQL, and led the Spring Boot upgrade proof of concept.
+        </p>
+        <Marker text="[CONFIRM: module name]" />
+        <p><a href="/about">The full career</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Backend case studies</h2>
+      <ul class="work-list">
+        {
+          homeStudies.map((study) => (
+            <li class="work-row">
+              <h3><a href={study.href}>{study.title}</a></h3>
+              <p>{study.text}</p>
+              <p class="meta">{study.meta}</p>
+              {study.href.endsWith("workflow-backend-spring-boot") && (
+                <div class="trace-strip" role="img" aria-label="8 months, requirements to go-live.">
+                  <div class="trace-bar" />
+                  <p class="trace-caption">8 months, requirements to go-live</p>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href="/work">All case studies</a></p>
+    </section>
+
+    <section class="section section-tight">
+      <h2>What I bring</h2>
+      <div class="panel">
+        {
+          bring.map((item) => (
+            <div class="bring-row">
+              <span class:list={["swatch", item.swatch]} aria-hidden="true" />
+              <div>
+                <h3>{item.stage}</h3>
+                <p>{item.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>From colleagues</h2>
+      <div class="quotes">
+        <Quote
+          text={'"He doesn\'t just build software; he analyses, questions, and refines every component."'}
+          person="Balaji Gopal, Solution Architect, who managed me"
+          markers={["[CONFIRM: company, and that he is happy to be quoted publicly]"]}
+        />
+        <Quote
+          text={'"His ability to stay calm under pressure and deliver high-quality work consistently."'}
+          person="Nidhi Shetty, QA Lead"
+          markers={["[CONFIRM: company, and permission to quote]"]}
+        />
+      </div>
+    </section>
+
+    <section class="section" id="beyond">
+      <hr class="rule" />
+      <h2 class="h-sub">Beyond the day job</h2>
+      <p>
+        Outside work hours I build websites for small businesses, take on a few fixed-price Java projects, and run Java Talent Network, the community I founded.
+      </p>
+      <Marker text="[CONFIRM G1: moonlighting and IP clearance]" />
+      <div class="plates">
+        <Plate
+          id="reva"
+          alt="Screenshot of revapackaging.com. Headline: Paper and cotton, made to the same standard. Button: Start a project."
+          liveHref="https://revapackaging.com/"
+          liveLabel="Open revapackaging.com"
+          caption="Reva Packaging. A website for a Bengaluru maker of cotton and paper bags."
+          captionHref="/beyond/reva-packaging-website"
+        />
+        <Plate
+          id="jtn"
+          alt="Screenshot of javatalentnetwork.com. Headline: How Java Talent Network Works. Button: Follow."
+          liveHref="https://javatalentnetwork.com/"
+          liveLabel="Open javatalentnetwork.com"
+          caption="Java Talent Network. The website for the community I founded."
+          captionHref="/beyond/java-talent-network-website"
+        />
+      </div>
+      <ul class="service-lines">
+        <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>
+        <li><a href="/services/sql-performance-tuning">Spring Boot SQL performance tuning, from $450</a></li>
+        <li><a href="/services/website-development-bangalore">Business website with on-page SEO, from ₹40,000 or $900</a></li>
+        <li><a href="/services/website-care-and-seo">Monthly website care, from ₹5,000 or $150 a month</a></li>
+      </ul>
+      <p><a href="/services">All services and prices</a></p>
+      <p><a href="/beyond">Beyond the day job</a></p>
+    </section>
+
+    <section class="section">
+      <h2>Got a Spring Boot system or a website to fix?</h2>
+      <p>Email me the problem in a few lines.</p>
+      <p><a class="btn btn-ink" href="/contact">Contact me</a></p>
+    </section>
+  </div>
+</Base>

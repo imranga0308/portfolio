@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import Marker from "./Marker.astro";
+import PriceTable from "./PriceTable.astro";
+import { G1, type PriceRow } from "../data/prices";
+import { breadcrumbNode, serviceNode } from "../lib/schema";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  crumb: string;
+  ogAlt: string;
+  caption: string;
+  deliveryLabel: string;
+  rows: PriceRow[];
+  schemaName: string;
+  serviceType: string;
+  schemaDescription: string;
+  catalogName: string;
+  area: "world" | "india";
+}
+
+const props = Astro.props;
+const extra = [
+  breadcrumbNode([
+    { name: "Services", path: "/services" },
+    { name: props.crumb, path: props.path },
+  ]),
+  serviceNode({
+    path: props.path,
+    name: props.schemaName,
+    serviceType: props.serviceType,
+    description: props.schemaDescription,
+    catalogName: props.catalogName,
+    rows: props.rows,
+    area: props.area,
+  }),
+];
+---
+
+<Base
+  title={props.title}
+  description={props.description}
+  path={props.path}
+  ogFile={props.path.split("/").pop() || "services"}
+  ogAlt={props.ogAlt}
+  extraGraph={extra}
+>
+  <article class="wrap">
+    <Breadcrumb items={[{ name: "Services", href: "/services" }, { name: props.crumb }]} />
+    <Marker text={G1} />
+    <h1>{props.h1}</h1>
+    <slot name="intro" />
+    <PriceTable caption={props.caption} deliveryLabel={props.deliveryLabel} rows={props.rows} />
+    <slot />
+  </article>
+</Base>
