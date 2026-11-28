@@ -11,6 +11,7 @@ interface Props {
   frameLabel?: string;
   heading?: "p" | "h2";
   sizes?: string;
+  tag?: string;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   frameLabel,
   heading = "p",
   sizes = "(min-width: 720px) 460px, 100vw",
+  tag,
 } = Astro.props;
 
 const preview = previews[id];
@@ -62,6 +64,7 @@ const preview = previews[id];
       </picture>
     </div>
   </div>
+  {tag && <p class="client-tag">{tag}</p>}
   {frameLabel && <p class="frame-label">{frameLabel}</p>}
   <div class="plate-actions">
     <p>

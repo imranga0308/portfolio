@@ -40,15 +40,16 @@ const graph = jsonLdScript(baseGraph(extraGraph));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1A17" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/antonio-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Rangaswamy H" />
@@ -90,7 +91,7 @@ const graph = jsonLdScript(baseGraph(extraGraph));
       function initCopy() {
         const btn = document.querySelector("[data-copy]");
         if (!(btn instanceof HTMLButtonElement)) return;
-        const live = document.getElementById("copy-status");
+        const live = btn.parentElement?.querySelector("[data-copy-status]") || document.getElementById("copy-status");
         btn.addEventListener("click", async () => {
           const value = btn.getAttribute("data-copy") || "";
           try {
@@ -113,40 +114,8 @@ const graph = jsonLdScript(baseGraph(extraGraph));
         });
       }
 
-      function initTrace() {
-        const links = Array.from(document.querySelectorAll("[data-trace-link]")).filter(
-          (node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement,
-        );
-        if (!links.length) return;
-        const sections = links
-          .map((link) => document.querySelector(link.getAttribute("href") || ""))
-          .filter((node): node is HTMLElement => node instanceof HTMLElement);
-        if (!sections.length) return;
-        const nav = links[0].closest(".trace-nav");
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const paint = () => {
-          const line = window.scrollY + window.innerHeight * 0.35;
-          let current = sections[0];
-          sections.forEach((section) => {
-            if (section.offsetTop <= line) current = section;
-          });
-          links.forEach((link, index) => {
-            const section = sections[index];
-            const state = section === current ? "is-current" : section.offsetTop < current.offsetTop ? "is-done" : "is-upcoming";
-            link.classList.remove("is-current", "is-done", "is-upcoming");
-            link.classList.add(state);
-            if (state === "is-current") link.setAttribute("aria-current", "true");
-            else link.removeAttribute("aria-current");
-          });
-        };
-        paint();
-        if (nav && !reduced) nav.classList.add("is-in");
-        document.addEventListener("scroll", paint, { passive: true });
-      }
-
       initFlip();
       initCopy();
-      initTrace();
     </script>
   </body>
 </html>

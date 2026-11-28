@@ -4,6 +4,7 @@ import Entry from "../components/Entry.astro";
 import Marker from "../components/Marker.astro";
 import Markers from "../components/Markers.astro";
 import Quote from "../components/Quote.astro";
+import TechStack from "../components/TechStack.astro";
 import { across, branches, early, versions } from "../data/about";
 import { DOMAIN } from "../config";
 
@@ -24,7 +25,6 @@ const profile = {
   path="/about"
   ogFile="about"
   ogAlt="I taught myself Java. These are the release notes."
-  pine={true}
   extraGraph={[profile]}
 >
   <article class="wrap about-voice">
@@ -37,6 +37,7 @@ const profile = {
     <Marker text="[CONFIRM: does Ranga want a CV link, and supply the file]" />
     <Marker text="[NEED: a photo with alt text if Ranga wants one]" />
     <Marker text="[NEED: photo of Ranga]" />
+    <TechStack text="Java, Spring Boot, REST APIs, Oracle, SQL Server, GitHub, Astro, Search Console" compact={true} />
 
     <nav class="jump" aria-label="On this page">
       <ul>
@@ -151,13 +152,3 @@ const profile = {
     </section>
   </article>
 </Base>
-
-<style is:global>
-  @font-face {
-    font-family: Gambetta;
-    src: url("/fonts/gambetta-400.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-</style>

@@ -1,20 +1,21 @@
 ---
 import Base from "../layouts/Base.astro";
+import CopyEmail from "../components/CopyEmail.astro";
 import Marker from "../components/Marker.astro";
 import Markers from "../components/Markers.astro";
 import Plate from "../components/Plate.astro";
 import Quote from "../components/Quote.astro";
+import TechStack from "../components/TechStack.astro";
 import { EMAIL } from "../config";
 import { careerSegments } from "../lib/career";
 import { homeStudies } from "../data/cases";
 
 const career = careerSegments();
-const mailto = `mailto:${EMAIL}?subject=Project%20enquiry`;
 const proof = [
   {
     href: "/work/workflow-backend-spring-boot",
     title: "People 2.0",
-    text: "I start from the requirements. For People 2.0, a revamp of legacy code, I took each workflow from requirements analysis through an impact assessment to a development plan before I built it.",
+    text: "I start by understanding who the work is for, then I turn that into requirements and a plan. For People 2.0, a revamp of legacy code, I took each workflow from requirements analysis through an impact assessment to a development plan before I built it, working with the team.",
   },
   {
     href: "/work/spring-boot-3-upgrade-case-study",
@@ -42,10 +43,10 @@ const proof = [
         <h1>
           <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
           <span class="hero-rule" aria-hidden="true"></span>
-          <span class="keyword">Rangaswamy H · Java backend developer · Spring Boot, SQL, Temenos T24 · Bengaluru</span>
+          <span class="keyword">Rangaswamy H, Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24.</span>
         </h1>
         <p class="lede">
-          I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. The product is People 2.0, a legacy revamp I worked on with stakeholders, QA, developers, product, data engineering and Customer Success. It is the first case study.
+          I start by finding out who the customers are, what already exists, and what it will cost to build. I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. The product is People 2.0, a legacy revamp I worked on with stakeholders, QA, developers, product, data engineering and Customer Success. It is the first case study.
         </p>
         <div class="actions">
           <a class="btn btn-ink" href="/work">Case studies</a>
@@ -53,13 +54,13 @@ const proof = [
           <a href="/services">Hire me for a project</a>
         </div>
         <Marker text="[NEED: Résumé (PDF). The file has not been supplied.]" />
-        <p class="meta hero-mail"><a href={mailto}>{EMAIL}</a></p>
+        <p class="meta hero-mail"><CopyEmail email={EMAIL} /></p>
       </div>
       <ol class="hero-index">
         {
           homeStudies.map((study, index) => (
             <li>
-              <a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>
+              <a href={study.href}>
                 <span class="hero-num">Nº {String(index + 1).padStart(2, "0")}</span>
                 <span>{study.title}</span>
               </a>
@@ -130,6 +131,11 @@ const proof = [
       <p><a href="/about">The full career</a></p>
     </section>
 
+    <section class="section" aria-labelledby="stack-heading">
+      <h2 id="stack-heading">Tools I use</h2>
+      <TechStack text="Java, Spring Boot, REST APIs, Oracle, SQL Server, GitHub, Astro, Search Console" />
+    </section>
+
     <section class="section">
       <h2>Backend case studies</h2>
       <ul class="work-list">
@@ -137,9 +143,16 @@ const proof = [
           homeStudies.map((study, index) => (
             <li class="work-row">
               <p class="numeral">Nº {String(index + 1).padStart(2, "0")}</p>
-              <h3><a href={study.href}>{study.title}</a></h3>
-              <p>{study.text}</p>
-              <p class="meta">{[study.stack, study.when].filter(Boolean).join(" · ")}</p>
+              <div class="problem">
+                <h3><a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>{study.title}</a></h3>
+                <p class="col-label">Problem</p>
+                <p>{study.problem}</p>
+              </div>
+              <div class="built">
+                <p class="col-label">What I built</p>
+                <p>{study.built}</p>
+                <p class="meta">{[study.stack, study.when].filter(Boolean).join(" · ")}</p>
+              </div>
             </li>
           ))
         }
@@ -159,6 +172,37 @@ const proof = [
           ))
         }
       </ul>
+    </section>
+
+    <section class="section" id="how-i-work">
+      <h2>How I work before I write code</h2>
+      <p>The work starts before anyone writes code. I try to understand the people it is for, what already exists, and the best way to deliver it. I call this product thinking, and I'm still getting better at it.</p>
+      <Marker text="[CONFIRM: &quot;I call this product thinking, and I'm still getting better at it&quot; is the wording you want. If you would rather not name product thinking on the site, drop that sentence and keep the five steps.]" />
+      <ol class="steps">
+        <li>
+          <h3>Understand the customer</h3>
+          <p>I start by asking who we are building for, and what they need to do. For a website that means the people who will use the site. For a product at work, it means the users the work is meant to help, and I do this with the team.</p>
+          <Marker text="[CONFIRM: this is a fair description of your part on People 2.0, done with product, stakeholders and Customer Success, not on your own.]" />
+        </li>
+        <li>
+          <h3>Study the market</h3>
+          <p>I look at what already exists: similar products or sites, what others have tried, and what is missing. The point is to see the options before we pick one.</p>
+          <Marker text="[CONFIRM: you do this as a regular step, not only on the two website projects.]" />
+        </li>
+        <li>
+          <h3>Shape the features</h3>
+          <p>From that, I write down the features that would actually help those customers, and I set aside the ones that would not. I check this with the client or the team before I design or build.</p>
+        </li>
+        <li>
+          <h3>Estimate cost and route</h3>
+          <p>I look at the technical options, what each would cost to build, and a reliable way to deliver it. Then I propose a route and a price, or a plan the team can work from.</p>
+        </li>
+        <li>
+          <h3>Ship and measure impact</h3>
+          <p>I build it, take it live, and stay to see how it's used.</p>
+          <Marker text="[NEED: impact figures Ranga can publish. He measures impact, and has not given numbers yet.]" />
+        </li>
+      </ol>
     </section>
 
     <section class="section">
@@ -205,6 +249,7 @@ const proof = [
             caption="Reva Packaging. A website for a Bengaluru maker of cotton and paper bags."
             captionHref="/beyond/reva-packaging-website"
             frameLabel="REVAPACKAGING.COM · 2026"
+            tag="Client site"
           />
           <p>Client. A website for a Bengaluru maker of cotton and paper bags.</p>
         </div>

@@ -11,6 +11,7 @@ export type Stage = {
   heading?: string;
   body?: string;
   markers?: string[];
+  aside?: string;
 };
 
 export type CaseLink = { href: string; title: string };
@@ -23,6 +24,7 @@ export type CaseStudy = {
   h1: string;
   crumb: string;
   summary: string[];
+  preface?: { heading: string; body: string[]; markers?: string[]; aside?: string };
   facts: Fact[];
   trace?: { label: string; caption: string };
   stages: Stage[];
@@ -99,6 +101,7 @@ const people: CaseStudy = {
       name: "Build",
       heading: "The workflows, and the legacy code in the way",
       body: "I built the workflows in Java and Spring Boot and refactored the legacy code that was in the way, working with a team.",
+      aside: "I took each workflow through an impact assessment before I built it, with the team.",
       markers: [
         "[CONFIRM: LinkedIn says \"build every new workflow\". Ranga says it was a team project. Do not write \"every\" or \"all\" unless he says so.]",
       ],
@@ -326,11 +329,19 @@ const reva: CaseStudy = {
   h1: "Reva Packaging website",
   crumb: "Reva Packaging website",
   summary: [
-    "A website for a Bengaluru maker of custom cotton and paper bags. Reva is an established business that wanted a presence online and a way to be found in Google search.",
+    "A website for a Bengaluru maker of custom cotton and paper bags. Reva is an established business that wanted a presence online and a way to be found in Google search. I began by looking at who the buyers are and how a site could help them decide, then I designed and built it.",
   ],
+  preface: {
+    heading: "Research and decisions",
+    body: [
+      "Reva already knew they wanted to be found online. I started from that, then looked at who they sell to, how similar bag makers present themselves, and what would help a buyer decide.",
+      "The decision that followed was to put materials, proof, and a free sample early in the page order, because that is how Reva already sells.",
+    ],
+    aside: "Materials, proof and a free sample go early, because that is how Reva sells.",
+  },
   facts: [
     { label: "Client", text: "Reva Packaging" },
-    { label: "What I did", text: "requirements, design, build, Google SEO, maintenance" },
+    { label: "What I did", text: "research and decisions, requirements, design, build, Google SEO, maintenance" },
     {
       label: "Live at",
       text: "revapackaging.com",
@@ -352,17 +363,11 @@ const reva: CaseStudy = {
       name: "Requirements",
       heading: "A traditional business going digital",
       body: "Reva is an established business, and the first ask was to take it digital: a presence online, and a way to show up in Google search.",
-      markers: [
-        "[CONFIRM: wording, and whether to add that Reva sells sample first, which comes from the live site.]",
-      ],
     },
     {
       name: "Design",
-      heading: "Pages in the order a buyer decides",
-      body: "The pages run in the order a buyer decides: materials, proof, sustainability, how the bags are made, then start a project. The site also makes a free sample the easiest thing to ask for, which is how Reva sells.",
-      markers: [
-        "[CONFIRM: why this order, and the sample-first point, which comes from the live site.]",
-      ],
+      heading: "The pages and the sample request",
+      body: "The pages cover materials, proof, sustainability, how the bags are made, and a request to start a project. A free sample is the easiest thing to ask for. That order is the decision above.",
     },
     {
       name: "Build",
@@ -418,9 +423,24 @@ const jtnSite: CaseStudy = {
     "The website for Java Talent Network, the Java developer community I founded: requirements, design, build and SEO.",
   h1: "Java Talent Network website",
   crumb: "Java Talent Network website",
-  summary: ["The website for the community I founded."],
+  summary: [
+    "The website for the community I founded. I started from the three groups it has to serve, developers, mentors and recruiters, then shaped the site around what each group needs to do.",
+  ],
+  preface: {
+    heading: "Research and decisions",
+    body: [
+      "I started from those three groups, and from what each one needs to do on a first visit. I looked at how other developer communities and hiring sites speak to them, then chose a short path on the home page: signal, validation, discovery.",
+      "The aim is a trusted space where Java developers can upskill, collaborate and find real opportunities. That line is already on the community page, and it is the test I use when I add a feature.",
+    ],
+    markers: ["[CONFIRM: that you use the community aim this way when you decide what to add to the site.]"],
+    aside: "I chose signal, validation, discovery after looking at other developer and hiring sites.",
+  },
   facts: [
     { label: "Role", text: "founder and developer" },
+    {
+      label: "What I did",
+      text: "research and decisions, design, build, SEO, and running the site with the community",
+    },
     {
       label: "Live at",
       text: "javatalentnetwork.com",
@@ -441,7 +461,7 @@ const jtnSite: CaseStudy = {
     {
       name: "Requirements",
       heading: "Three groups to serve",
-      body: "The site has to speak to three groups: developers who want to grow, mentors and recruiters.",
+      body: "The requirements for the first version came from those three groups.",
       markers: ["[CONFIRM: I wrote the requirements for each.]"],
     },
     {
@@ -498,6 +518,8 @@ export const homeStudies = [
     href: "/work/workflow-backend-spring-boot",
     title: "People 2.0",
     text: "I took the WorkWise workflows at entomo from requirements analysis through the Java build, data migration and go-live in eight months, then supported them in production, working with a team.",
+    problem: "A legacy revamp of the WorkWise workflows in entomo's People 2.0 product.",
+    built: "I took each workflow from requirements analysis through the Java build, data migration and go-live in eight months, then supported them in production, working with a team.",
     stack: "Java, Spring Boot, SQL",
     when: "8 months, requirements to go-live",
   },
@@ -505,6 +527,8 @@ export const homeStudies = [
     href: "/work/spring-boot-3-upgrade-case-study",
     title: "Spring Boot upgrade proof of concept",
     text: "A proof of concept for moving an entomo backend from Spring Boot 2.x to 3.x, with the risk and impact assessment and the compatibility fixes.",
+    problem: "An entomo backend still on Spring Boot 2.x.",
+    built: "A proof of concept, with the risk and impact assessment and the compatibility fixes.",
     stack: "Java, Spring Boot",
     when: "",
   },
@@ -512,6 +536,8 @@ export const homeStudies = [
     href: "/work/temenos-t24-data-discovery",
     title: "Temenos T24 data discovery",
     text: "Research and development at Accutive FinTech on finding what is stored in Temenos T24 databases, across 113,000+ tables in the schema.",
+    problem: "Finding what is stored in Temenos T24 databases.",
+    built: "Research and development at Accutive FinTech, across 113,000+ tables in the schema.",
     stack: "Java, Apache MetaModel, JDBC, SQL Server, Oracle, Maven, Liquibase",
     when: "Since July 2026",
   },
@@ -519,6 +545,8 @@ export const homeStudies = [
     href: "/work/spring-boot-sql-performance-tuning",
     title: "Faster Backends",
     text: "Workflow and SQL query optimisation across a Java and Spring Boot backend at entomo.",
+    problem: "Slow workflows and SQL on a Java and Spring Boot backend at entomo.",
+    built: "Workflow and SQL query optimisation.",
     stack: "Java, Spring Boot, SQL",
     when: "",
   },

@@ -29,12 +29,6 @@ const dates: Record<string, string> = {
             <h2><a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>{study.title}</a></h2>
             <p>{study.text}</p>
             <p class="meta">{dates[study.href]}</p>
-            {study.href.endsWith("workflow-backend-spring-boot") && (
-              <div class="trace-strip" role="img" aria-label="8 months, requirements to go-live.">
-                <div class="trace-bar" />
-                <p class="trace-caption">8 months, requirements to go-live</p>
-              </div>
-            )}
           </li>
         ))
       }

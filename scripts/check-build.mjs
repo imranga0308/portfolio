@@ -100,11 +100,11 @@ if (!sitemap.includes("https://DOMAIN/")) failures.push("sitemap is missing DOMA
 if (!sitemap.includes("spring-boot-3-upgrade")) failures.push("sitemap is missing a service URL");
 
 const fontDir = new URL("../public/fonts/", import.meta.url).pathname;
-const fontBytes = ["antonio-700.woff2", "hanken-grotesk.woff2", "gambetta-400.woff2"].reduce(
+const fontBytes = ["newsreader.woff2", "familjen-grotesk.woff2"].reduce(
   (sum, name) => sum + statSync(join(fontDir, name)).size,
   0,
 );
-if (fontBytes > 90 * 1024) failures.push(`fonts are ${fontBytes} bytes`);
+if (fontBytes > 110 * 1024) failures.push(`fonts are ${fontBytes} bytes`);
 
 if (failures.length) {
   console.error(failures.join("\n"));
