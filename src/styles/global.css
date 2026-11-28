@@ -24,30 +24,30 @@
 }
 
 :root {
-  --bg: #d8a31f;
-  --ochre: #d8a31f;
-  --surface: #e5b94a;
-  --plate: #e5b94a;
-  --text: #221d12;
-  --ink: #221d12;
-  --muted: #4a3b17;
-  --umber: #4a3b17;
-  --rule-strong: #221d12;
-  --rule-hair: #7a5a0e;
-  --hairline: #7a5a0e;
-  --focus: #221d12;
-  --rust: #6e2a12;
-  --ink-bg: #221d12;
-  --ink-text: #f2e6c9;
-  --ink-muted: #bfb49a;
-  --ink-link: #d8a31f;
-  --ink-focus: #d8a31f;
-  --pine: #1f3a2e;
-  --pine-text: #f2e6c9;
-  --pine-head: #d8a31f;
-  --pine-muted: #a9b49a;
-  --pine-focus: #d8a31f;
-  --marker: #f2e6c9;
+  --bg: #ffffff;
+  --ochre: #ffffff;
+  --surface: #f6f8fa;
+  --plate: #f6f8fa;
+  --text: #1f2328;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --umber: #59636e;
+  --rule-strong: #1f2328;
+  --rule-hair: #d1d9e0;
+  --hairline: #d1d9e0;
+  --focus: #0969da;
+  --rust: #d1242f;
+  --ink-bg: #0d1117;
+  --ink-text: #e6edf3;
+  --ink-muted: #9198a1;
+  --ink-link: #4493f8;
+  --ink-focus: #4493f8;
+  --pine: #0d1117;
+  --pine-text: #e6edf3;
+  --pine-head: #4493f8;
+  --pine-muted: #9198a1;
+  --pine-focus: #4493f8;
+  --marker: #fff8c5;
   --dur-1: 120ms;
   --dur-2: 200ms;
   --dur-3: 320ms;
@@ -106,7 +106,7 @@ img {
 .page-pine {
   background: var(--pine);
   color: var(--pine-text);
-  scrollbar-color: var(--ochre) var(--pine);
+  scrollbar-color: var(--pine-head) var(--pine);
 }
 
 .page-pine :focus-visible {
@@ -346,6 +346,14 @@ a:visited {
   color: var(--ink);
 }
 
+.nav-list a.btn-ink {
+  color: var(--ink-text);
+}
+
+.nav-list a.btn-ink:hover {
+  color: var(--ink);
+}
+
 .btn:not(.btn-ink):hover {
   background: var(--ink);
   color: var(--ochre);
@@ -562,27 +570,27 @@ main h2 {
 }
 
 .swatch-requirements {
-  --swatch: #711d1b;
+  --swatch: #bc4c00;
 }
 
 .swatch-design {
-  --swatch: #2d5c88;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M-1 5 L5 -1' stroke='%23F7F5EE' stroke-width='1.6'/%3E%3C/svg%3E");
+  --swatch: #0969da;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M-1 5 L5 -1' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 
 .swatch-build {
-  --swatch: #ad7a0a;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1.2' cy='1.2' r='1.05' fill='%23F7F5EE'/%3E%3C/svg%3E");
+  --swatch: #9a6700;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1.2' cy='1.2' r='1.05' fill='%23ffffff'/%3E%3C/svg%3E");
 }
 
 .swatch-delivery {
-  --swatch: #2f7a4e;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M1.3 0 V4' stroke='%23F7F5EE' stroke-width='1.5'/%3E%3C/svg%3E");
+  --swatch: #1f883d;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M1.3 0 V4' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 .swatch-maintenance {
-  --swatch: #221d12;
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 4 L4 0 M0 0 L4 4' stroke='%23F7F5EE' stroke-width='1'/%3E%3C/svg%3E");
+  --swatch: #59636e;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath d='M0 4 L4 0 M0 0 L4 4' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
   clip-path: polygon(0 0, 100% 0, 100% 18%, 62% 32%, 100% 48%, 58% 64%, 100% 82%, 100% 100%, 0 100%);
 }
 
@@ -1628,8 +1636,8 @@ table.prices .option {
 }
 
 .page-pine ::selection {
-  background: #d8a31f;
-  color: #1f3a2e;
+  background: #4493f8;
+  color: #0d1117;
 }
 
 html {

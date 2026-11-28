@@ -68,11 +68,11 @@ for (const [file, heading, price] of cards) {
     .join("");
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#D8A31F"/>
-  <path d="M28 40 H48 M38 30 V50 M1152 40 H1172 M1162 30 V50 M28 578 H48 M38 568 V588 M1152 578 H1172 M1162 568 V588" fill="none" stroke="#221D12" stroke-width="1"/>
-  <text x="72" y="120" font-size="24" font-family="Antonio" letter-spacing="3" fill="#221D12">RANGASWAMY H · JAVA BACKEND · BENGALURU</text>
-  <g font-family="Antonio" font-weight="700" fill="#221D12">${title}</g>
-  <rect x="0" y="618" width="1200" height="12" fill="#221D12"/>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <path d="M28 40 H48 M38 30 V50 M1152 40 H1172 M1162 30 V50 M28 578 H48 M38 568 V588 M1152 578 H1172 M1162 568 V588" fill="none" stroke="#1f2328" stroke-width="1"/>
+  <text x="72" y="120" font-size="24" font-family="Antonio" letter-spacing="3" fill="#59636e">RANGASWAMY H · JAVA BACKEND · BENGALURU</text>
+  <g font-family="Antonio" font-weight="700" fill="#1f2328">${title}</g>
+  <rect x="0" y="618" width="1200" height="12" fill="#0d1117"/>
 </svg>`;
   const resvg = new Resvg(svg, {
     fitTo: { mode: "width", value: 1200 },
