@@ -34,7 +34,6 @@ const preview = previews[id];
       </h3>
     )
   }
-  <button class="btn" type="button" data-flip aria-pressed="false">Show how Google lists it</button>
   <div class="face face-site">
     <div class="plate-frame">
       <picture>
@@ -61,11 +60,14 @@ const preview = previews[id];
       </picture>
     </div>
   </div>
-  <p>
-    <a href={liveHref} target="_blank" rel="noopener">
-      {liveLabel}<span class="visually-hidden"> (opens in a new tab)</span>
-    </a>
-  </p>
+  <div class="plate-actions">
+    <p>
+      <a href={liveHref} target="_blank" rel="noopener">
+        {liveLabel}<span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </p>
+    <button class="btn" type="button" data-flip aria-pressed="false">Show how Google lists it</button>
+  </div>
   <div class="face face-google">
     {heading === "h2" ? <h2 class="google-label">How Google shows this page today</h2> : <p class="google-label kicker">How Google shows this page today</p>}
     <div class="g-preview">
