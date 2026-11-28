@@ -127,7 +127,10 @@ const people: CaseStudy = {
   },
   notes: [
     {
-      markers: ["[NEED: one anonymised artefact, e.g. workflow diagram or migration checklist]"],
+      markers: [
+        "[NEED: one anonymised artefact, e.g. workflow diagram or migration checklist]",
+        "[NEED: anonymised pen sketch of a People 2.0 workflow, needs employer OK]",
+      ],
     },
     {
       text: "No code, data or internal figures appear on this page.",
@@ -495,24 +498,28 @@ export const homeStudies = [
     href: "/work/workflow-backend-spring-boot",
     title: "People 2.0",
     text: "I took the WorkWise workflows at entomo from requirements analysis through the Java build, data migration and go-live in eight months, then supported them in production, working with a team.",
-    meta: "entomo, Software Engineer, then Senior Software Engineer",
+    stack: "Java, Spring Boot, SQL",
+    when: "8 months, requirements to go-live",
   },
   {
     href: "/work/spring-boot-3-upgrade-case-study",
     title: "Spring Boot upgrade proof of concept",
     text: "A proof of concept for moving an entomo backend from Spring Boot 2.x to 3.x, with the risk and impact assessment and the compatibility fixes.",
-    meta: "entomo, led the proof of concept",
+    stack: "Java, Spring Boot",
+    when: "",
   },
   {
     href: "/work/temenos-t24-data-discovery",
     title: "Temenos T24 data discovery",
     text: "Research and development at Accutive FinTech on finding what is stored in Temenos T24 databases, across 113,000+ tables in the schema.",
-    meta: "Accutive FinTech, Software Engineer",
+    stack: "Java, Apache MetaModel, JDBC, SQL Server, Oracle, Maven, Liquibase",
+    when: "Since July 2026",
   },
   {
     href: "/work/spring-boot-sql-performance-tuning",
     title: "Faster Backends",
     text: "Workflow and SQL query optimisation across a Java and Spring Boot backend at entomo.",
-    meta: "entomo",
+    stack: "Java, Spring Boot, SQL",
+    when: "",
   },
 ];

@@ -60,7 +60,7 @@ const proof = [
           homeStudies.map((study, index) => (
             <li>
               <a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>
-                <span class="hero-num">{String(index + 1).padStart(2, "0")}</span>
+                <span class="hero-num">Nº {String(index + 1).padStart(2, "0")}</span>
                 <span>{study.title}</span>
               </a>
             </li>
@@ -90,54 +90,56 @@ const proof = [
           }
         </ol>
       </div>
-      <div class="career-notes">
-        <h3>Accutive FinTech, Software Engineer, June 2025 to now</h3>
-        <p>Remote, for a California-based company</p>
-        <Marker text="[CONFIRM: wording]" />
-        <p>Since July 2026 the main technical owner of the Temenos T24 data discovery research.</p>
-        <h3>entomo, Bengaluru, April 2022 to May 2025</h3>
-        <p>
-          Product Engineer, then Software Engineer, then Senior Software Engineer. I worked on the Change Management module and other core modules, built the People 2.0 backend, tuned workflows and SQL, and led the Spring Boot upgrade proof of concept.
-        </p>
-        <Marker text="[CONFIRM: module name]" />
-        <p><a href="/about">The full career</a></p>
+      <div class="ledger">
+        <div class="ledger-row">
+          <div>
+            <p class="name">Accutive FinTech</p>
+            <p class="meta">June 2025 to now</p>
+          </div>
+          <div>
+            <p>Software Engineer</p>
+            <p>Remote, for a California-based company</p>
+            <Marker text="[CONFIRM: wording]" />
+            <p>Since July 2026 the main technical owner of the Temenos T24 data discovery research.</p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div>
+            <p class="name">entomo</p>
+            <p class="meta">April 2022 to May 2025</p>
+          </div>
+          <div>
+            <p>Product Engineer, then Software Engineer, then Senior Software Engineer</p>
+            <p>
+              I worked on the Change Management module and other core modules, built the People 2.0 backend, tuned workflows and SQL, and led the Spring Boot upgrade proof of concept.
+            </p>
+            <Marker text="[CONFIRM: module name]" />
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div>
+            <p class="name">Safe Power Consultants</p>
+            <p class="meta">December 2020 to March 2022</p>
+          </div>
+          <div>
+            <p>Before Java</p>
+            <Marker text="[CONFIRM: say &quot;power systems&quot;? LinkedIn only says pre-Java career and an electrical and electronics background.]" />
+          </div>
+        </div>
       </div>
-      <ol class="career-cards">
-        <li>
-          <p class="name">Safe Power Consultants</p>
-          <p>Before Java</p>
-          <p class="meta">December 2020 to March 2022</p>
-          <Marker text="[CONFIRM: say &quot;power systems&quot;? LinkedIn only says pre-Java career and an electrical and electronics background.]" />
-        </li>
-        <li>
-          <p class="name">entomo</p>
-          <p>Product Engineer, then Software Engineer, then Senior Software Engineer</p>
-          <p class="meta">April 2022 to May 2025, Bengaluru</p>
-          <p>
-            Product Engineer, then Software Engineer, then Senior Software Engineer. I worked on the Change Management module and other core modules, built the People 2.0 backend, tuned workflows and SQL, and led the Spring Boot upgrade proof of concept.
-          </p>
-          <Marker text="[CONFIRM: module name]" />
-        </li>
-        <li>
-          <p class="name">Accutive FinTech</p>
-          <p>Software Engineer</p>
-          <p class="meta">June 2025 to now</p>
-          <p>Remote, for a California-based company</p>
-          <Marker text="[CONFIRM: wording]" />
-          <p>Since July 2026 the main technical owner of the Temenos T24 data discovery research.</p>
-        </li>
-      </ol>
+      <p><a href="/about">The full career</a></p>
     </section>
 
     <section class="section">
       <h2>Backend case studies</h2>
       <ul class="work-list">
         {
-          homeStudies.map((study) => (
+          homeStudies.map((study, index) => (
             <li class="work-row">
+              <p class="numeral">Nº {String(index + 1).padStart(2, "0")}</p>
               <h3><a href={study.href}>{study.title}</a></h3>
               <p>{study.text}</p>
-              <p class="meta">{study.meta}</p>
+              <p class="meta">{[study.stack, study.when].filter(Boolean).join(" · ")}</p>
             </li>
           ))
         }
@@ -176,29 +178,36 @@ const proof = [
     </section>
 
     <section class="section" id="beyond">
-      <hr class="rule" />
       <h2 class="h-sub">Beyond the day job</h2>
       <p>
         Outside work hours I build websites for small businesses, take on a few fixed-price Java projects, and run Java Talent Network, the community I founded.
       </p>
       <Marker text="[CONFIRM G1: moonlighting and IP clearance]" />
       <div class="plates">
-        <Plate
-          id="reva"
-          alt="Screenshot of revapackaging.com. Headline: Paper and cotton, made to the same standard. Button: Start a project."
-          liveHref="https://revapackaging.com/"
-          liveLabel="Open revapackaging.com"
-          caption="Reva Packaging. A website for a Bengaluru maker of cotton and paper bags."
-          captionHref="/beyond/reva-packaging-website"
-        />
-        <Plate
-          id="jtn"
-          alt="Screenshot of javatalentnetwork.com. Headline: How Java Talent Network Works. Button: Follow."
-          liveHref="https://javatalentnetwork.com/"
-          liveLabel="Open javatalentnetwork.com"
-          caption="Java Talent Network. The website for the community I founded."
-          captionHref="/beyond/java-talent-network-website"
-        />
+        <div class="plate-wide">
+          <Plate
+            id="jtn"
+            alt="Screenshot of javatalentnetwork.com. Headline: How Java Talent Network Works. Button: Follow."
+            liveHref="https://javatalentnetwork.com/"
+            liveLabel="Open javatalentnetwork.com"
+            caption="Java Talent Network. The website for the community I founded."
+            captionHref="/beyond/java-talent-network-website"
+            frameLabel="JAVATALENTNETWORK.COM · 2026"
+          />
+          <p>Founder. The website for the community I founded.</p>
+        </div>
+        <div class="plate-narrow">
+          <Plate
+            id="reva"
+            alt="Screenshot of revapackaging.com. Headline: Paper and cotton, made to the same standard. Button: Start a project."
+            liveHref="https://revapackaging.com/"
+            liveLabel="Open revapackaging.com"
+            caption="Reva Packaging. A website for a Bengaluru maker of cotton and paper bags."
+            captionHref="/beyond/reva-packaging-website"
+            frameLabel="REVAPACKAGING.COM · 2026"
+          />
+          <p>Client. A website for a Bengaluru maker of cotton and paper bags.</p>
+        </div>
       </div>
       <ul class="service-lines">
         <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>

@@ -1,5 +1,12 @@
 ---
 import { EMAIL } from "../config";
+
+const updated = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+}).format(new Date());
 ---
 
 <footer class="footer">
@@ -32,5 +39,6 @@ import { EMAIL } from "../config";
         </ul>
       </div>
     </nav>
+    <p class="colophon">Set in Antonio and Hanken Grotesk. Built by hand with Astro. Updated {updated}.</p>
   </div>
 </footer>

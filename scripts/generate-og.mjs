@@ -61,12 +61,18 @@ for (const [file, heading, price] of cards) {
   const priceText = price
     ? `<text x="72" y="${start + lines.length * (size + 8) + 24}" font-size="40">${escapeXml(price)}</text>`
     : "";
+  const titleSize = 96;
+  const titleLines = wrap(heading, 18);
+  const title = titleLines
+    .map((line, index) => `<text x="72" y="${210 + index * 104}" font-size="${titleSize}">${escapeXml(line)}</text>`)
+    .join("");
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#D8A31F"/>
-  <path d="M36 56 H56 M46 46 V66 M1144 56 H1164 M1154 46 V66 M36 574 H56 M46 564 V584 M1144 574 H1164 M1154 564 V584" fill="none" stroke="#221D12" stroke-width="2"/>
-  <text x="72" y="120" font-size="28" font-family="Antonio">RANGASWAMY H</text>
-  <g font-family="Antonio" fill="#221D12">${text}${priceText}</g>
+  <path d="M28 40 H48 M38 30 V50 M1152 40 H1172 M1162 30 V50 M28 578 H48 M38 568 V588 M1152 578 H1172 M1162 568 V588" fill="none" stroke="#221D12" stroke-width="1"/>
+  <text x="72" y="120" font-size="24" font-family="Antonio" letter-spacing="3" fill="#221D12">RANGASWAMY H · JAVA BACKEND · BENGALURU</text>
+  <g font-family="Antonio" font-weight="700" fill="#221D12">${title}</g>
+  <rect x="0" y="618" width="1200" height="12" fill="#221D12"/>
 </svg>`;
   const resvg = new Resvg(svg, {
     fitTo: { mode: "width", value: 1200 },

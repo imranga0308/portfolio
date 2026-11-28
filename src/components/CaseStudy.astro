@@ -52,8 +52,11 @@ const extra = [
 >
   <article class="wrap case">
     <Breadcrumb items={[{ name: parent.name, href: parent.href }, { name: study.crumb }]} />
+    <div class="case-top">
+    <div class="case-lead">
     <h1 style={`view-transition-name: ${study.slug}`}>{study.h1}</h1>
     {study.summary.map((paragraph) => <p class="lede">{paragraph}</p>)}
+    </div>
     <div class="facts">
       <dl>
         {
@@ -75,6 +78,7 @@ const extra = [
           ))
         }
       </dl>
+    </div>
     </div>
     {
       study.plate && study.plateAlt && study.liveHref && study.liveLabel && (

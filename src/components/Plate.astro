@@ -8,6 +8,7 @@ interface Props {
   liveLabel: string;
   caption?: string;
   captionHref?: string;
+  frameLabel?: string;
   heading?: "p" | "h2";
   sizes?: string;
 }
@@ -19,6 +20,7 @@ const {
   liveLabel,
   caption,
   captionHref,
+  frameLabel,
   heading = "p",
   sizes = "(min-width: 720px) 460px, 100vw",
 } = Astro.props;
@@ -60,6 +62,7 @@ const preview = previews[id];
       </picture>
     </div>
   </div>
+  {frameLabel && <p class="frame-label">{frameLabel}</p>}
   <div class="plate-actions">
     <p>
       <a href={liveHref} target="_blank" rel="noopener">
