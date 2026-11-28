@@ -26,7 +26,7 @@ const dates: Record<string, string> = {
       {
         listed.map((study) => (
           <li class="work-row">
-            <h2><a href={study.href}>{study.title}</a></h2>
+            <h2><a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>{study.title}</a></h2>
             <p>{study.text}</p>
             <p class="meta">{dates[study.href]}</p>
             {study.href.endsWith("workflow-backend-spring-boot") && (

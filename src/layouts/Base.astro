@@ -112,33 +112,34 @@ const graph = jsonLdScript(baseGraph(extraGraph));
       }
 
       function initTrace() {
-        const links = Array.from(document.querySelectorAll("[data-trace-link]"));
+        const links = Array.from(document.querySelectorAll("[data-trace-link]")).filter(
+          (node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement,
+        );
         if (!links.length) return;
-        const setCurrent = (id: string) => {
-          links.forEach((node) => {
-            if (!(node instanceof HTMLAnchorElement)) return;
-            const on = node.getAttribute("href") === `#${id}`;
-            node.classList.toggle("is-current", on);
-            if (on) node.setAttribute("aria-current", "true");
-            else node.removeAttribute("aria-current");
-          });
-        };
         const sections = links
-          .map((node) => document.querySelector((node as HTMLAnchorElement).getAttribute("href") || ""))
+          .map((link) => document.querySelector(link.getAttribute("href") || ""))
           .filter((node): node is HTMLElement => node instanceof HTMLElement);
         if (!sections.length) return;
-        setCurrent(sections[0].id);
-        if (!("IntersectionObserver" in window)) return;
-        const observer = new IntersectionObserver(
-          (entries) => {
-            const visible = entries
-              .filter((entry) => entry.isIntersecting)
-              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (visible?.target instanceof HTMLElement) setCurrent(visible.target.id);
-          },
-          { rootMargin: "-20% 0px -60% 0px", threshold: [0.15, 0.4] },
-        );
-        sections.forEach((section) => observer.observe(section));
+        const nav = links[0].closest(".trace-nav");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const paint = () => {
+          const line = window.scrollY + window.innerHeight * 0.35;
+          let current = sections[0];
+          sections.forEach((section) => {
+            if (section.offsetTop <= line) current = section;
+          });
+          links.forEach((link, index) => {
+            const section = sections[index];
+            const state = section === current ? "is-current" : section.offsetTop < current.offsetTop ? "is-done" : "is-upcoming";
+            link.classList.remove("is-current", "is-done", "is-upcoming");
+            link.classList.add(state);
+            if (state === "is-current") link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        };
+        paint();
+        if (nav && !reduced) nav.classList.add("is-in");
+        document.addEventListener("scroll", paint, { passive: true });
       }
 
       initFlip();

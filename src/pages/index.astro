@@ -41,6 +41,7 @@ const proof = [
       <div class="hero-copy">
         <h1>
           <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
+          <span class="hero-rule" aria-hidden="true"></span>
           <span class="keyword">Rangaswamy H · Java backend developer · Spring Boot, SQL, Temenos T24 · Bengaluru</span>
         </h1>
         <p class="lede">
@@ -58,7 +59,7 @@ const proof = [
         {
           homeStudies.map((study, index) => (
             <li>
-              <a href={study.href}>
+              <a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>
                 <span class="hero-num">{String(index + 1).padStart(2, "0")}</span>
                 <span>{study.title}</span>
               </a>

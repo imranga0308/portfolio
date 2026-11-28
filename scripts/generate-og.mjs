@@ -64,7 +64,7 @@ for (const [file, heading, price] of cards) {
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#D8A31F"/>
-  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#221D12" stroke-width="2"/>
+  <path d="M36 56 H56 M46 46 V66 M1144 56 H1164 M1154 46 V66 M36 574 H56 M46 564 V584 M1144 574 H1164 M1154 564 V584" fill="none" stroke="#221D12" stroke-width="2"/>
   <text x="72" y="120" font-size="28" font-family="Antonio">RANGASWAMY H</text>
   <g font-family="Antonio" fill="#221D12">${text}${priceText}</g>
 </svg>`;
