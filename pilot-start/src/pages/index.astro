@@ -1,29 +1,66 @@
 ---
-import BoardLayout from "../layouts/BoardLayout.astro";
-import { hasStartHtml, readStartBodyHtml, readBoardCssExtra } from "../lib/board-import";
+import { hasStartHtml, readStartBodyHtml, readStartDocumentMeta } from "../lib/board-import";
+import { joinBase } from "../lib/base-url";
 
 const hasBoard = hasStartHtml();
 const bodyHtml = readStartBodyHtml();
-const extraCss = readBoardCssExtra();
+const meta = readStartDocumentMeta();
 const stub = import.meta.env.PILOT_BOARD_STUB === "true" || process.env.PILOT_BOARD_STUB === "1";
 ---
 
-<BoardLayout title="Start" hasBoard={hasBoard}>
-  {extraCss && <style is:inline set:html={extraCss} />}
-  {hasBoard && bodyHtml ? (
-    <div class="board-mount" data-board-region="start" set:html={bodyHtml} />
-  ) : (
-    <section class="board-import" data-board-region="start" aria-labelledby="import-title">
-      <h1 id="import-title" class="board-status">Pilot Start — board sources required</h1>
-      <p class="visually-hidden">
-        Locked copy and layout are not rendered until reference/board/start.html is present. This page
-        is infrastructure only; it does not invent portfolio copy.
-      </p>
-      {stub ? (
-        <p class="board-status">PILOT_BOARD_STUB build. Run sync-board, then rebuild for fidelity.</p>
+<!doctype html>
+<html
+  lang={hasBoard && meta ? meta.lang : "en"}
+  data-mode={hasBoard && meta ? meta.dataMode : undefined}
+  style={hasBoard && meta ? `--accent:${meta.accent}` : undefined}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {hasBoard && meta ? (
+      <>
+        <meta name="color-scheme" content="light" />
+        <title>{meta.title}</title>
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="stylesheet" href={joinBase("assets/board.css")} />
+        <link
+          rel="preload"
+          href={joinBase("assets/fonts/Kalam-Regular.woff2")}
+          as="font"
+          type="font/woff2"
+          crossorigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href={joinBase("assets/fonts/FamiljenGrotesk.woff2")}
+          as="font"
+          type="font/woff2"
+          crossorigin="anonymous"
+        />
+      </>
+    ) : (
+      <title>Pilot Start — board sources required</title>
+    )}
+  </head>
+  <body data-page={hasBoard ? "start" : undefined}>
+    {
+      hasBoard && bodyHtml ? (
+        <>
+          <Fragment set:html={bodyHtml} />
+          <script src={joinBase("assets/rough.js")} defer />
+          <script src={joinBase("assets/board.js")} defer />
+        </>
       ) : (
-        <pre>npm run sync-board{"\n"}npm run build</pre>
-      )}
-    </section>
-  )}
-</BoardLayout>
+        <main id="main">
+          <h1>Pilot Start — board sources required</h1>
+          <p>Locked copy and layout are not rendered until reference/board/start.html is present.</p>
+          {stub ? (
+            <p>PILOT_BOARD_STUB build. Run npm run prepare-board, then rebuild.</p>
+          ) : (
+            <pre>npm run prepare-board{"\n"}npm run build</pre>
+          )}
+        </main>
+      )
+    }
+  </body>
+</html>

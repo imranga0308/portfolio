@@ -1,85 +1,88 @@
-# Start page design spec (pilot)
+# Start page design spec (decoded from locked board)
 
-Status: **blocked on locked sources** — `reference/board/start.html`, `board.css`, reference PNGs, and `interaction-demo.html` were not present on the build VM when this pilot was assembled. Values below marked **(from brief)** come from the pilot task; layout, copy, Rough.js seeds, and per-element metrics marked **(from board)** must be filled from the synced board package before fidelity sign-off.
+Source: `reference/board/pages-ships/start.html`, `reference/board/assets/board.css`, `reference/board/assets/board.js`, `02-board-flow.md`, `png/ships/start-*.png`, `interaction-sheet.png`.
 
-## Palette f (from brief)
+## Palette f (no purple, no gradients)
 
-| Token | Hex | Use |
+| Token | Hex | Usage on Start |
 | --- | --- | --- |
-| paper | `#F5F2EA` | Start screen ground |
-| ink | `#1E1E1C` | Primary text, strokes |
-| pencil | `#5F5B54` | Secondary, dot grid, hand lines |
-| career blue | `#1C5592` | Career region |
-| work teal | `#0E6B66` | Work region |
-| services ochre | `#8A5A00` | Services region |
-| live green | `#256B35` | Live / shipped accents |
-| sticky | `#FFE9A8` | Sticky notes |
-| résumé peach | `#FFD9B8` | Résumé card fill |
+| `--paper` | `#F5F2EA` | Page background |
+| `--dot` | `#D6D0C2` | Dot-grid points |
+| `--ink` | `#1E1E1C` | Primary text, default strokes |
+| `--pencil` | `#5F5B54` | Secondary text, dashed rules, ghosts |
+| `--career` | `#1C5592` | Career region strokes, roadmap, door1 border |
+| `--work` | `#0E6B66` | Work hatched fills (other pages) |
+| `--services` | `#8A5A00` | Services region |
+| `--live` | `#256B35` | “Went live” ellipse in legend |
+| `--peach` | `#FFD9B8` | Résumé sticky fill |
+| `--accent` | dynamic | Link underlines; Start ships with `#1E1E1C` on `<html>` |
 
-Rules: no purple, no gradients, one region colour per screen, solid fills only.
+## Typography
 
-## Typography (from brief + pilot fonts)
-
-| Role | Family | Weight | Notes |
+| Element | Family | Weight | Size / line-height |
 | --- | --- | --- | --- |
-| UI / body | Familjen Grotesk (OFL) | 400–600 | Self-hosted `woff2`, `font-display: swap` |
-| Hand / annotation | Kalam (OFL) | 400, 700 | Self-hosted `woff2`, `font-display: swap` |
-| Minimum size | — | — | 14px floor (from brief) |
+| Body | Familjen Grotesk (`--read`) | 400 | 18px / 1.55 (17px phone) |
+| H1 (hero) | Kalam (`--hand`) | 700 | clamp(36px, 4.6vw, 62px) / ~1.1 inline on Start |
+| H2 | Kalam | 700 | 36px desktop · 30px phone |
+| H3 | Kalam | 700 | 27px desktop · 24px phone |
+| Wordmark | Kalam | 700 | 26px |
+| Nav links | Familjen Grotesk | 600 | 18px |
+| Résumé sticky label | Kalam | 700 | 28px desktop · 22px phone |
+| Hero keyword line `.kw` | Familjen Grotesk | 400 | 19px, `--pencil` |
+| Footer | Familjen Grotesk | 400 | 16px, `.slabel` 14px |
 
-Per-element sizes, line heights, and heading scale: **(from board)** via `start.html` + `board.css` after sync.
+`font-display: swap` on all `@font-face` rules (OFL woff2 in `/ranga/assets/fonts/`).
 
-## Layout & grid (from board)
+## Layout & grid
 
-- Desktop target width: 1440px screenshot reference `png/ships/start-desktop.png`
-- Mobile target width: 390px reference `png/ships/start-mobile.png`
-- Card dimensions, gutters, pin/tape/sticky placement: **(from board)**
+- **Max content width:** 1240px (`.wrap`, `footer.foot`).
+- **Page padding:** 28px 40px 120px desktop · 16px 16px 110px phone.
+- **12-column board grid:** `gap: 40px 44px` (30px phone, single column).
+- **Hero:** full-width card, padding 46px 56px 34px (inline).
+- **Door row:** career door `span 7`, project door `span 5`.
+- **Cards:** default `span 6`; `.wide` full width; `.small` `span 5`; quote card `span 6`.
 
-## Rough.js (from brief)
+## Rough.js drawing system
 
-- Pre-render at build time to inline SVG with **fixed seeds** (from `rough.js`)
-- No client-side Rough.js on the shipped page
-- roughness, bowing, stroke widths per drawing: **(from board)**
+Client `board.js` + `rough.js` (fixed `seed` counter from 7). Attributes on nodes:
 
-## Motion K15 (from brief)
+| `data-r` | Stroke / fill | Typical `data-c` | `data-w` |
+| --- | --- | --- | --- |
+| `heavy` | Thick rectangle | `ink`, `career` | 2.6–3 |
+| `ink` | Standard ink box | — | 1.8–2.2 |
+| `box` | Region box | `career` | default |
+| `sticky` | Peach fill + ink stroke | — | résumé |
+| `note` | Pinned card (fill + pin dot) | — | testimonial |
+| `dash` | Dashed rect | `pencil` | next node |
+| `hatch` | Hachure fill + border | region color | legend |
+| `btn` | Copy-email outline | `ink` | — |
+| `ul` | Hand underline | `pencil` | “Hiring…” title |
 
-- Nothing moves on its own (no autoplay, no loops)
-- Drawings may shift ≤ 6px (scroll-linked drift only in pilot `board.js`)
-- Text never moves
-- `prefers-reduced-motion`: disable drift; reduce pencil opacity cap
+Rotations: `data-rot` in degrees (résumé 3°, cards ±1.5° / −0.8°).
 
-## Interactions
+Figures: `data-fig="heroarrows"`, `roadmini` — SVG paths drawn in `board.js` with dedicated seeds (800, 210).
 
-### I1 — Pencil nearby (from brief + `interaction-demo.html` when synced)
+## Motion (K15)
 
-- Radius: 150px to nearest card only (`[data-board-card]`)
-- Max opacity: 0.6 (0.4 reduced motion)
-- Implemented in `public/scripts/board.js` (target &lt; 5 KB minified)
+- Nothing moves on its own after load except reader-driven I1/I2.
+- **I1:** `.card[data-i1]` — pointer within 150px → CSS vars `--near` (≤0.6), `--dx`/`--dy` (≤6px). Ghost SVG in `.ghost`. Disabled for coarse pointer except `:focus-visible`/`:active`.
+- **I2:** `body::before` dot grid — `animation-timeline: scroll(root)` translates 0 → −240px; disabled when `prefers-reduced-motion`.
+- **Text never moves** (only rough layers / ghosts).
+- Draw-on on first visit is specified in `02-board-flow.md` (pilot defers to shipped `board.js` ready overlay).
 
-### I2 — Board drift (from brief)
+## Interactions sheet
 
-- Fixed dot-grid layer (`.board-dots`) translated on scroll, ≤ 6px
-- `IntersectionObserver` on `[data-board-region]` sets `data-region` on `.board` for section colour **(from board)**
+- Focus: 3px ink outline, 4px offset (shared rule in `board.css`).
+- Copy email: `data-copy` button unhidden by JS; label becomes “Copied” for 2s.
+- Section ink via `--accent` on `<html>` (Start default ink).
 
-## Accessibility & QA targets (from brief)
+## Breakpoints
 
-- Tap targets ≥ 24px (links ≥ 44px on phone)
-- Lighthouse 100 mobile + desktop, axe 0 violations, CLS 0, no horizontal scroll at 360px
+- Phone: `max-width: 767px` — single column, `.hide-m` hidden, `.hide-d` shown for next-arrow.
+- Desktop: `min-width: 768px`.
 
-## Fidelity loop
+## Pilot build mapping
 
-1. `npm run sync-board`
-2. `PILOT_BOARD_STUB=0 npm run build && npm run preview`
-3. `npm run fidelity` → compare to `reference/board/png/ships/*.png`
-4. `npm run a11y` / `npm run lighthouse`
-
-## Deviations (pilot scaffold)
-
-| Item | Severity | Cause |
-| --- | --- | --- |
-| Page copy & card layout | Major | `start.html` not on VM |
-| Pixel diff vs board PNGs | Major | Reference PNGs not on VM |
-| `board.css` parity | Major | `board.css` not on VM |
-| I1/I2 pixel match to interaction sheet | Major | `interaction-demo.html` / PNG not on VM |
-| Rough.js inline art | Major | `rough.js` + seeds not on VM |
-
-Infrastructure (Astro base `/ranga`, fonts, tokens, interaction shell, scripts) is in place under `pilot-start/` only.
+- Astro `base: /ranga`, static output.
+- Locked body HTML from `start.html`; styles/scripts served from `public/assets/` (prepared at build).
+- Fidelity targets: `png/ships/start-desktop.png` (1440×2311), `start-mobile.png` (390×3484).

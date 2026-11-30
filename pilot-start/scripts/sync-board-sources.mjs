@@ -14,9 +14,13 @@ const candidates = [
 ].filter(Boolean);
 
 const names = [
+  "pages-ships/start.html",
   "start.html",
+  "assets/board.css",
   "board.css",
+  "assets/board.js",
   "board.js",
+  "assets/rough.js",
   "rough.js",
   "02-board-flow.md",
   "interaction-demo.html",

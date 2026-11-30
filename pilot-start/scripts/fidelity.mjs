@@ -23,16 +23,24 @@ fs.mkdirSync(artDir, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
+const summaries = [];
 
 for (const { name, w, h } of widths) {
   await page.setViewportSize({ width: w, height: h });
   await page.goto(preview, { waitUntil: "networkidle" });
+  await page.waitForFunction(
+    () => document.documentElement.dataset.ready === "1",
+    null,
+    { timeout: 30000 },
+  );
+  await page.waitForTimeout(300);
   const shot = path.join(artDir, `pilot-start-${name}.png`);
   await page.screenshot({ path: shot, fullPage: true });
 
   const ref = path.join(refDir, `start-${name === "1440" ? "desktop" : "mobile"}.png`);
   if (!fs.existsSync(ref)) {
     console.warn(`fidelity: missing reference ${ref}`);
+    summaries.push({ viewport: name, error: "missing reference" });
     continue;
   }
 
@@ -54,7 +62,26 @@ for (const { name, w, h } of widths) {
   const pct = ((mismatched / (width * height)) * 100).toFixed(2);
   const diffPath = path.join(builtDir, `diff-${name}.png`);
   fs.writeFileSync(diffPath, PNG.sync.write(diff));
+
+  const side = new PNG({ width: width * 2, height });
+  PNG.bitblt(a, side, 0, 0, width, height, 0, 0);
+  PNG.bitblt(b, side, 0, 0, width, height, width, 0);
+  const sidePath = path.join(builtDir, `side-by-side-${name}.png`);
+  fs.writeFileSync(sidePath, PNG.sync.write(side));
+
+  summaries.push({
+    viewport: name,
+    width,
+    height,
+    mismatched,
+    pct: Number(pct),
+    diffPath,
+    sidePath,
+    reference: ref,
+    build: shot,
+  });
   console.log(`fidelity ${name}: ${pct}% pixels differ → ${diffPath}`);
 }
 
+fs.writeFileSync(path.join(builtDir, "fidelity-summary.json"), JSON.stringify(summaries, null, 2));
 await browser.close();

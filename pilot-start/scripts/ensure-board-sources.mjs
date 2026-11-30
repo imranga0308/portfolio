@@ -4,7 +4,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const start = path.join(root, "reference/board/start.html");
+const start =
+  [path.join(root, "reference/board/start.html"), path.join(root, "reference/board/pages-ships/start.html")].find(
+    (p) => fs.existsSync(p),
+  ) ?? path.join(root, "reference/board/start.html");
 const allowStub = process.env.PILOT_BOARD_STUB === "1";
 
 if (fs.existsSync(start)) {
