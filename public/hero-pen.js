@@ -102,7 +102,7 @@
       const stroke = strokeFor(anchor);
       if (!el || !stroke) return;
       lineFrags(el).forEach((frag) => {
-        const y = frag.bottom + em(el, 0.1);
+        const y = frag.bottom + em(el, 0.14);
         addPath(stroke, frag.x, y, Math.max(frag.w, 6) / stroke.tplW, 1);
       });
     });

@@ -78,8 +78,8 @@ const circleD = mergedPath(genHero, [
 ]);
 
 function underline(w, seed) {
-  const d = mergedPath(genHero, [genHero.line(4, 6, w - 4, 6, { seed })]);
-  return { d, tplW: w, tplH: 10 };
+  const d = mergedPath(genHero, [genHero.line(4, 2, w - 4, 2, { seed })]);
+  return { d, tplW: w, tplH: 8 };
 }
 
 const UL_W = 140;
