@@ -59,12 +59,12 @@ async function main() {
 
   await shot(page, `${BASE}/`, "marked-hero-after-1024", {
     viewport: { width: 1024, height: 900 },
-    waitMs: 2200,
+    waitMs: 2600,
   });
 
   await shot(page, `${BASE}/`, "marked-hero-after-360", {
     viewport: { width: 360, height: 740 },
-    waitMs: 2200,
+    waitMs: 2600,
   });
 
   await shot(page, `${BASE}/`, "marked-home-mobile", {

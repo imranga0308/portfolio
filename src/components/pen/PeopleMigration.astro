@@ -37,9 +37,14 @@ function lengthFor(d: string) {
     <defs>
       {
         migration.legacyBoxes.map((box) => (
-          <clipPath id={`clip-${box.id}`} clipPathUnits="userSpaceOnUse">
-            <rect x={box.x + 2} y={box.y + 2} width={box.w - 4} height={box.h - 4} />
-          </clipPath>
+          <>
+            <clipPath id={`clip-${box.id}`} clipPathUnits="userSpaceOnUse">
+              <rect x={box.x + 3} y={box.y + 3} width={box.w - 6} height={box.h - 6} />
+            </clipPath>
+            <mask id={`mask-${box.id}`} maskUnits="userSpaceOnUse">
+              <rect x={box.x + 3} y={box.y + 3} width={box.w - 6} height={box.h - 6} fill="#fff" />
+            </mask>
+          </>
         ))
       }
     </defs>
@@ -49,7 +54,12 @@ function lengthFor(d: string) {
       migration.legacyBoxes.map((box) => (
         <g class="legacy-box">
           <path class="pen-stroke" d={box.outline} />
-          <path class="pen-stroke migration-hatch" clip-path={`url(#clip-${box.id})`} d={box.hatch} />
+          <path
+            class="pen-stroke migration-hatch"
+            clip-path={`url(#clip-${box.id})`}
+            mask={`url(#mask-${box.id})`}
+            d={box.hatch}
+          />
           <text x={box.x + 12} y={box.y + 38} class="migration-label">
             {box.label}
           </text>
