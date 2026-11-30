@@ -894,7 +894,7 @@ cite {
 
 .marker {
   background: var(--surface);
-  color: var(--muted);
+  color: var(--ink);
   border: 1px dashed var(--hair);
   padding: 10px 12px;
   margin: 8px 0 16px;
