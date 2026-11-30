@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumb from "./Breadcrumb.astro";
+import MarginClaim from "./pen/MarginClaim.astro";
+import PeopleMigration from "./pen/PeopleMigration.astro";
 import Marker from "./Marker.astro";
 import Markers from "./Markers.astro";
 import Plate from "./Plate.astro";
@@ -20,6 +22,7 @@ interface Props {
 
 const { study, parent } = Astro.props;
 const path = `${parent.href}/${study.slug}`;
+const markedUp = study.slug === "workflow-backend-spring-boot";
 const depthMarker = "[NEED: 2-4 sentences per stage: situation, what I did, why]";
 const list = study.area === "work" ? workCases : beyondCases;
 const position = list.findIndex((item) => item.slug === study.slug) + 1;
@@ -63,6 +66,7 @@ const extra = [
   ogAlt={study.h1}
   ogType="article"
   extraGraph={extra}
+  markedUp={markedUp}
 >
   <div class="reading-progress" aria-hidden="true"></div>
   <article class="wrap case">
@@ -79,7 +83,29 @@ const extra = [
           </div>
         ))
       }
+      {
+        markedUp && (
+          <>
+            <MarginClaim
+              id="claim-legacy"
+              text="It was a revamp of legacy code."
+              why="Legacy WorkWise workflows in People 2.0"
+            />
+            <MarginClaim
+              id="claim-months"
+              text="Eight months, requirements to go-live."
+              why="From requirements analysis through go-live"
+            />
+            <MarginClaim
+              id="claim-team"
+              text="I worked with stakeholders, QA, developers, product, data engineering and Customer Success."
+              why="Stakeholders, QA, product, data engineering"
+            />
+          </>
+        )
+      }
     </div>
+    {markedUp && <PeopleMigration />}
     <div class="facts">
       <dl>
         {

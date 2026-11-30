@@ -1,0 +1,34 @@
+---
+import paths from "../../data/generated/pen-paths.json";
+
+const { hero } = paths;
+
+function lengthFor(d: string) {
+  const nums = d.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+  let len = 0;
+  for (let i = 2; i < nums.length; i += 2) {
+    len += Math.hypot(nums[i] - nums[i - 2], nums[i - 1] - nums[i - 1]);
+  }
+  return Math.ceil(Math.max(len, 60));
+}
+---
+
+<svg
+  class="pen-layer pen-stage"
+  width={hero.width}
+  height={hero.height}
+  viewBox={hero.viewBox}
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    hero.strokes.map((stroke) => (
+      <path
+        class="pen-stroke animate"
+        pathLength="100"
+        style={`--pen-len: ${lengthFor(stroke.d)}; --pen-dur: ${stroke.duration}ms; --pen-delay: ${stroke.delay}ms; stroke-dasharray: ${lengthFor(stroke.d)}; stroke-dashoffset: ${lengthFor(stroke.d)}`}
+        d={stroke.d}
+      />
+    ))
+  }
+</svg>

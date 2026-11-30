@@ -1,9 +1,11 @@
 ---
 import "../styles/global.css";
+import penStyles from "../styles/pen.css?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_MODE, canonical } from "../config";
 import { baseGraph, jsonLdScript } from "../lib/schema";
+import { boardFor } from "../lib/board";
 
 interface Props {
   title: string;
@@ -15,6 +17,7 @@ interface Props {
   pine?: boolean;
   robots?: string;
   extraGraph?: object[];
+  markedUp?: boolean;
 }
 
 const {
@@ -27,8 +30,10 @@ const {
   pine = false,
   robots,
   extraGraph = [],
+  markedUp = false,
 } = Astro.props;
 
+const board = markedUp ? boardFor(path) : undefined;
 const url = canonical(path);
 const image = canonical(`/og/${ogFile}.jpg`);
 const robotsContent = robots ?? (SITE_MODE === "staging" ? "noindex, nofollow" : "index, follow");
@@ -52,6 +57,8 @@ const graph = jsonLdScript(baseGraph(extraGraph));
     <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    {markedUp && <link rel="preload" href="/fonts/kalam.woff2" as="font" type="font/woff2" crossorigin />}
+    {markedUp && <link rel="stylesheet" href={penStyles} />}
     <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Rangaswamy H" />
@@ -69,12 +76,33 @@ const graph = jsonLdScript(baseGraph(extraGraph));
     <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={graph} />
   </head>
-  <body class:list={[{ "page-pine": pine }]}>
+  <body
+    class:list={[{ "page-pine": pine, "marked-up": markedUp }]}
+    data-board={board ? `${board.x},${board.y}` : undefined}
+  >
     <Header path={path} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    {markedUp && <script src="/board-pan.js" defer></script>}
+    {markedUp && (
+      <script>
+        function initMarginClaims() {
+          document.querySelectorAll("[data-claim]").forEach((btn) => {
+            const note = document.getElementById(`${btn.id}-why`);
+            const open = () => {
+              const on = btn.getAttribute("aria-expanded") === "true";
+              btn.setAttribute("aria-expanded", on ? "false" : "true");
+              btn.classList.toggle("open", !on);
+              if (note) note.hidden = on;
+            };
+            btn.addEventListener("click", open);
+          });
+        }
+        initMarginClaims();
+      </script>
+    )}
     <script>
       function initFlip() {
         document.querySelectorAll("[data-flip]").forEach((node) => {

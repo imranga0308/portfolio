@@ -1,0 +1,88 @@
+---
+import Marker from "../Marker.astro";
+import paths from "../../data/generated/pen-paths.json";
+
+const { migration } = paths;
+
+function lengthFor(d: string) {
+  const nums = d.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [];
+  let len = 0;
+  for (let i = 2; i < nums.length; i += 2) {
+    len += Math.hypot(nums[i] - nums[i - 2], nums[i - 1] - nums[i - 1]);
+  }
+  return Math.ceil(Math.max(len, 40));
+}
+---
+
+<figure class="migration-figure">
+  <figcaption class="visually-hidden">
+    Legacy WorkWise workflows crossed out as the revamp moves to Requirements, Design, Build, Delivery and Maintenance,
+    eight months from requirements to go-live, working with stakeholders, QA, developers, product, data engineering and
+    Customer Success.
+  </figcaption>
+  <p class="migration-legend">Hatched = my part. Outline = the team.</p>
+  <Marker text="[NEED: which workflow stages were Ranga's vs the team's, for hatching]" />
+  <svg
+    class="migration-svg migration-stack"
+    width={migration.width}
+    height={migration.height}
+    viewBox={migration.viewBox}
+    role="img"
+    aria-labelledby="migration-title migration-desc"
+  >
+    <title id="migration-title">People 2.0 workflow migration</title>
+    <desc id="migration-desc">
+      Legacy boxes for Requirements, Design, Build, Delivery and Maintenance, and a revamp path to go-live.
+    </desc>
+    <text x="16" y="14" class="migration-label">Legacy</text>
+    <text x="248" y="14" class="migration-label">People 2.0 revamp</text>
+  {
+    migration.legacyBoxes.map((box) => (
+      <g class="legacy-box">
+        <path class="pen-stroke" d={box.outline} />
+        <path class="pen-stroke migration-hatch" d={box.hatch} />
+        <text x={box.x + 12} y={box.y + 38} class="migration-label">
+          {box.label}
+        </text>
+      </g>
+    ))
+  }
+  {
+    migration.newNodes.map((node) => (
+      <g class="new-node">
+        <path class="pen-stroke" d={node.outline} />
+        <text x={node.x + 12} y={node.y + 38} class="migration-label">
+          {node.label}
+        </text>
+      </g>
+    ))
+  }
+  {
+    migration.arrows.map((arrow, i) => (
+      <path
+        class:list={["pen-stroke", "migration-arrow", `migration-arrow-${i}`]}
+        style={`--m-len: ${lengthFor(arrow.d)}`}
+        d={arrow.d}
+      />
+    ))
+  }
+  </svg>
+  <ol class="visually-hidden">
+    <li>Requirements analysis on a legacy system that was being revamped.</li>
+    <li>Impact assessment and a development plan.</li>
+    <li>Built the workflows in Java and Spring Boot, working with a team.</li>
+    <li>Data migration and go-live in eight months.</li>
+    <li>Production support after go-live.</li>
+  </ol>
+</figure>
+
+<style>
+  @media (max-width: 559px) {
+    .migration-stack {
+      transform: scale(0.92);
+      transform-origin: top left;
+      width: 109%;
+      max-width: none;
+    }
+  }
+</style>

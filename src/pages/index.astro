@@ -6,6 +6,7 @@ import Marker from "../components/Marker.astro";
 import Markers from "../components/Markers.astro";
 import Plate from "../components/Plate.astro";
 import Quote from "../components/Quote.astro";
+import HeroPenLayer from "../components/pen/HeroPenLayer.astro";
 import { EMAIL } from "../config";
 import { careerSegments } from "../lib/career";
 import { homeStudies } from "../data/cases";
@@ -19,15 +20,19 @@ const career = careerSegments();
   path="/"
   ogFile="home"
   ogAlt="Hand me the whole problem. I analyse it, build it, and take it live."
+  markedUp={true}
 >
   <div class="wrap">
     <div class="hero">
       <div class="hero-copy">
-        <h1>
-          <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
-          <span class="hero-rule" aria-hidden="true"></span>
-          <span class="keyword">Rangaswamy H, Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24.</span>
-        </h1>
+        <div class="hero-pen-wrap">
+          <h1>
+            <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
+            <span class="hero-rule" aria-hidden="true"></span>
+            <span class="keyword">Rangaswamy H, Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24.</span>
+          </h1>
+          <HeroPenLayer />
+        </div>
         <div class="hero-doors">
           <a class="door" href="/work">
             <span class="door-kicker">Hiring a Java backend engineer?</span>

@@ -4,14 +4,17 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/vercel-config.mjs staging && node scripts/fetch-previews.mjs && node scripts/generate-og.mjs && astro build && node scripts/check-build.mjs staging",
-    "build:preview": "node scripts/vercel-config.mjs preview && node scripts/fetch-previews.mjs && node scripts/generate-og.mjs && SITE_MODE=preview astro build && node scripts/check-build.mjs preview",
-    "build:production": "node scripts/vercel-config.mjs production && node scripts/fetch-previews.mjs && node scripts/generate-og.mjs && SITE_MODE=production astro build && node scripts/check-build.mjs production",
+    "build": "node scripts/vercel-config.mjs staging && node scripts/generate-pen.mjs && node scripts/fetch-previews.mjs && node scripts/generate-og.mjs && astro build && node scripts/check-build.mjs staging",
+    "build:preview": "node scripts/vercel-config.mjs preview && node scripts/generate-pen.mjs && node scripts/fetch-previews.mjs && node scripts/generate-og.mjs && SITE_MODE=preview astro build && node scripts/check-build.mjs preview",
+    "build:production": "node scripts/vercel-config.mjs production && node scripts/generate-pen.mjs && node scripts/fetch-previews.mjs && node scripts/generate-og.mjs && SITE_MODE=production astro build && node scripts/check-build.mjs production",
     "preview": "astro preview --host 127.0.0.1 --port 4321"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^5.18.2",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "roughjs": "^4.6.6"
   }
 }
