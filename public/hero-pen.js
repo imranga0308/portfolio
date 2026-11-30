@@ -30,13 +30,17 @@
     const base = wrapBox();
     const range = document.createRange();
     range.selectNodeContents(el);
-    return [...range.getClientRects()]
-      .filter((r) => r.width > 6 && r.height > 4)
-      .map((r) => ({
-        x: r.left - base.left,
-        w: r.width,
-        bottom: r.bottom - base.top,
-      }));
+    const groups = new Map();
+    for (const r of range.getClientRects()) {
+      if (r.width < 6 || r.height < 4) continue;
+      const x = r.left - base.left;
+      const bottom = Math.round((r.bottom - base.top) * 2) / 2;
+      const prev = groups.get(bottom) ?? { x, w: 0, bottom };
+      prev.x = Math.min(prev.x, x);
+      prev.w = Math.max(prev.w, x + r.width - prev.x);
+      groups.set(bottom, prev);
+    }
+    return [...groups.values()];
   }
 
   function em(el, n) {
