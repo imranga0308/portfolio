@@ -34,38 +34,47 @@ function lengthFor(d: string) {
     <desc id="migration-desc">
       Legacy boxes for Requirements, Design, Build, Delivery and Maintenance, and a revamp path to go-live.
     </desc>
+    <defs>
+      {
+        migration.legacyBoxes.map((box) => (
+          <clipPath id={`clip-${box.id}`} clipPathUnits="userSpaceOnUse">
+            <rect x={box.x + 2} y={box.y + 2} width={box.w - 4} height={box.h - 4} />
+          </clipPath>
+        ))
+      }
+    </defs>
     <text x="16" y="14" class="migration-label">Legacy</text>
     <text x="248" y="14" class="migration-label">People 2.0 revamp</text>
-  {
-    migration.legacyBoxes.map((box) => (
-      <g class="legacy-box">
-        <path class="pen-stroke" d={box.outline} />
-        <path class="pen-stroke migration-hatch" d={box.hatch} />
-        <text x={box.x + 12} y={box.y + 38} class="migration-label">
-          {box.label}
-        </text>
-      </g>
-    ))
-  }
-  {
-    migration.newNodes.map((node) => (
-      <g class="new-node">
-        <path class="pen-stroke" d={node.outline} />
-        <text x={node.x + 12} y={node.y + 38} class="migration-label">
-          {node.label}
-        </text>
-      </g>
-    ))
-  }
-  {
-    migration.arrows.map((arrow, i) => (
-      <path
-        class:list={["pen-stroke", "migration-arrow", `migration-arrow-${i}`]}
-        style={`--m-len: ${lengthFor(arrow.d)}`}
-        d={arrow.d}
-      />
-    ))
-  }
+    {
+      migration.legacyBoxes.map((box) => (
+        <g class="legacy-box">
+          <path class="pen-stroke" d={box.outline} />
+          <path class="pen-stroke migration-hatch" clip-path={`url(#clip-${box.id})`} d={box.hatch} />
+          <text x={box.x + 12} y={box.y + 38} class="migration-label">
+            {box.label}
+          </text>
+        </g>
+      ))
+    }
+    {
+      migration.newNodes.map((node) => (
+        <g class="new-node">
+          <path class="pen-stroke" d={node.outline} />
+          <text x={node.x + 12} y={node.y + 38} class="migration-label">
+            {node.label}
+          </text>
+        </g>
+      ))
+    }
+    {
+      migration.arrows.map((arrow, i) => (
+        <path
+          class:list={["pen-stroke", "migration-arrow", `migration-arrow-${i}`]}
+          style={`--m-len: ${lengthFor(arrow.d)}`}
+          d={arrow.d}
+        />
+      ))
+    }
   </svg>
   <ol class="visually-hidden">
     <li>Requirements analysis on a legacy system that was being revamped.</li>

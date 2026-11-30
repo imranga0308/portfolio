@@ -47,7 +47,24 @@
 
 .hero-pen-wrap {
   position: relative;
-  max-width: 16em;
+}
+
+.marked-up .hero h1 {
+  text-wrap: normal;
+}
+
+.hero-pen-line {
+  display: block;
+  width: 100%;
+  hanging-punctuation: first allow-end;
+}
+
+.pen-circle-wrap {
+  white-space: nowrap;
+}
+
+.pen-target {
+  white-space: nowrap;
 }
 
 .hero-pen-wrap .pen-stage {
@@ -55,13 +72,15 @@
   left: 0;
   top: 0;
   width: 100%;
-  height: calc(100% + 11rem);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
 }
 
-@media (min-width: 640px) {
-  .hero-pen-wrap .pen-stage {
-    height: calc(100% + 8.5rem);
-  }
+.hero-pen-wrap .hero-doors {
+  position: relative;
+  z-index: 3;
 }
 
 .hero-pen-wrap > h1 {
