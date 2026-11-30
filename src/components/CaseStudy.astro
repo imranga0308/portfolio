@@ -77,15 +77,11 @@ const extra = [
     <div class="case-top">
       <h1 style={`view-transition-name: ${study.slug}`}>{study.h1}</h1>
       {
-        study.summary.map((paragraph) => (
-          <div class="case-block">
-            <p class="lede">{paragraph}</p>
-          </div>
-        ))
-      }
-      {
-        markedUp && (
+        markedUp ? (
           <>
+            <p class="lede">
+              The backend for the WorkWise workflows in entomo&apos;s People 2.0 product.
+            </p>
             <MarginClaim
               id="claim-legacy"
               text="It was a revamp of legacy code."
@@ -93,7 +89,7 @@ const extra = [
             />
             <MarginClaim
               id="claim-months"
-              text="Eight months, requirements to go-live."
+              text="I took the workflows from requirements analysis through the Java build, data migration and go-live in eight months, then supported them in production."
               why="From requirements analysis through go-live"
             />
             <MarginClaim
@@ -102,6 +98,12 @@ const extra = [
               why="Stakeholders, QA, product, data engineering"
             />
           </>
+        ) : (
+          study.summary.map((paragraph) => (
+            <div class="case-block">
+              <p class="lede">{paragraph}</p>
+            </div>
+          ))
         )
       }
     </div>

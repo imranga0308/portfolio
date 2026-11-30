@@ -94,7 +94,7 @@ const graph = jsonLdScript(baseGraph(extraGraph));
             const open = () => {
               const on = btn.getAttribute("aria-expanded") === "true";
               btn.setAttribute("aria-expanded", on ? "false" : "true");
-              btn.classList.toggle("open", !on);
+              btn.closest(".margin-claim-wrap")?.classList.toggle("open", !on);
               if (note) note.hidden = on;
             };
             btn.addEventListener("click", open);

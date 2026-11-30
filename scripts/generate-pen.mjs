@@ -78,13 +78,19 @@ const circleD = mergedPath(genHero, [
 ]);
 
 function underline(w, seed) {
-  const d = mergedPath(genHero, [genHero.line(6, 8, w - 6, 8, { seed })]);
-  return { d, tplW: w, tplH: 14 };
+  const d = mergedPath(genHero, [genHero.line(4, 6, w - 4, 6, { seed })]);
+  return { d, tplW: w, tplH: 10 };
 }
 
-const underAnalyse = underline(96, 12);
-const underBuild = underline(58, 13);
-const underLive = underline(118, 14);
+const UL_W = 140;
+const underUnit = underline(UL_W, 12);
+const underAnalyse = { ...underUnit, seed: 12 };
+const underBuild = { ...underUnit, d: mergedPath(genHero, [genHero.line(4, 6, UL_W - 4, 6, { seed: 13 })]) };
+const underLive = { ...underUnit, d: mergedPath(genHero, [genHero.line(4, 6, UL_W - 4, 6, { seed: 14 })]) };
+
+const vLine = mergedPath(genHero, [genHero.line(50, 4, 50, 96, { seed: 17 })]);
+const hLine = mergedPath(genHero, [genHero.line(4, 6, 96, 6, { seed: 18 })]);
+const doorTick = mergedPath(genHero, [genHero.line(4, 6, 26, 6, { seed: 19 })]);
 
 function arrowTpl(endX, seed) {
   const H = 132;
@@ -112,6 +118,7 @@ const heroStrokes = timed([
   { id: "ul-live", d: underLive.d, tplW: underLive.tplW, tplH: underLive.tplH, anchor: "ul-live" },
   { id: "arrow-hire", d: arrowHire.d, tplW: arrowHire.tplW, tplH: arrowHire.tplH, anchor: "arrow-hire" },
   { id: "arrow-biz", d: arrowBiz.d, tplW: arrowBiz.tplW, tplH: arrowBiz.tplH, anchor: "arrow-biz" },
+  { id: "door-tick", d: doorTick, tplW: 30, tplH: 10, anchor: "door-tick" },
 ]);
 
 const genMig = rough.generator();
@@ -188,6 +195,8 @@ const bracketPath = mergedPath(bracketGen, [
 const payload = {
   hero: {
     strokes: heroStrokes,
+    elbowV: { d: vLine, tplW: 100, tplH: 100 },
+    elbowH: { d: hLine, tplW: 100, tplH: 12 },
   },
   migration: {
     viewBox: "0 0 480 520",
