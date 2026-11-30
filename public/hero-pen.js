@@ -31,7 +31,7 @@
     const range = document.createRange();
     range.selectNodeContents(el);
     return [...range.getClientRects()]
-      .filter((r) => r.width > 2 && r.height > 2)
+      .filter((r) => r.width > 6 && r.height > 4)
       .map((r) => ({
         x: r.left - base.left,
         w: r.width,
@@ -63,18 +63,18 @@
     svg.appendChild(g);
   }
 
-  function drawElbow(main, x1, y1, x2, y2, yFloor, h1Bottom) {
-    const yMid = Math.max(y1 + 18, yFloor + 10, h1Bottom + 6);
+  function drawElbow(main, x1, y1, x2, y2, h1Bottom) {
+    const yLane = h1Bottom + 12;
     const timing = { duration: main.duration, delay: main.delay };
     if (elbowV) {
-      addPath({ ...elbowV, ...timing }, x1 - elbowV.tplW / 2, y1, 1, Math.max(yMid - y1, 10) / elbowV.tplH);
+      const v1 = Math.max(yLane - y1, 6);
+      addPath({ ...elbowV, ...timing }, x1 - elbowV.tplW / 2, y1, 1, v1 / elbowV.tplH);
+      const v2 = Math.max(y2 - yLane, 6);
+      addPath({ ...elbowV, ...timing }, x2 - elbowV.tplW / 2, yLane, 1, v2 / elbowV.tplH);
     }
     if (elbowH && Math.abs(x2 - x1) > 2) {
       const hx = Math.min(x1, x2);
-      addPath({ ...elbowH, ...timing }, hx, yMid - elbowH.tplH / 2, Math.abs(x2 - x1) / elbowH.tplW, 1);
-    }
-    if (elbowV) {
-      addPath({ ...elbowV, ...timing }, x2 - elbowV.tplW / 2, yMid, 1, Math.max(y2 - yMid, 10) / elbowV.tplH);
+      addPath({ ...elbowH, ...timing }, hx, yLane - elbowH.tplH / 2, Math.abs(x2 - x1) / elbowH.tplW, 1);
     }
   }
 
@@ -97,12 +97,15 @@
       addPath(circleStroke, r.left - base.left - pad, r.top - base.top - pad, sx, sy);
     }
 
+    const heroLine = wrap.querySelector(".hero-pen-line");
+    const lineFs = heroLine ? em(heroLine, 1) : 48;
+
     ["ul-analyse", "ul-build", "ul-live"].forEach((anchor) => {
       const el = wrap.querySelector(`[data-pen="${anchor}"]`);
       const stroke = strokeFor(anchor);
       if (!el || !stroke) return;
       lineFrags(el).forEach((frag) => {
-        const y = frag.bottom + em(el, 0.14);
+        const y = frag.bottom + lineFs * 0.12;
         addPath(stroke, frag.x, y, Math.max(frag.w, 6) / stroke.tplW, 1);
       });
     });
@@ -111,22 +114,20 @@
     const hire = doors[0];
     const biz = doors[1];
     const circleWrap = wrap.querySelector(".pen-circle-wrap") || circleEl;
-    const keyword = wrap.querySelector(".keyword");
     const base = wrapBox();
-    const kwBottom = keyword ? keyword.getBoundingClientRect().bottom - base.top : 0;
     const h1 = wrap.querySelector("h1");
-    const h1Bottom = h1 ? h1.getBoundingClientRect().bottom - base.top : kwBottom;
+    const h1Bottom = h1 ? h1.getBoundingClientRect().bottom - base.top : 0;
     const arrowsOn = window.matchMedia("(min-width: 720px)").matches;
 
     if (arrowsOn && circleWrap && hire && biz) {
       const c = circleWrap.getBoundingClientRect();
       const x1 = c.left - base.left + c.width / 2;
-      const y1 = c.bottom - base.top + em(circleWrap, 0.06);
+      const y1 = c.bottom - base.top + em(circleWrap, 0.08);
       [["arrow-hire", hire], ["arrow-biz", biz]].forEach(([anchor, door]) => {
         const main = strokeFor(anchor);
         if (!main) return;
         const d = door.getBoundingClientRect();
-        drawElbow(main, x1, y1, d.left - base.left + d.width / 2, d.top - base.top + 2, kwBottom, h1Bottom);
+        drawElbow(main, x1, y1, d.left - base.left + d.width / 2, d.top - base.top + 2, h1Bottom);
       });
     } else if (hire && biz) {
       const tick = strokeFor("door-tick");
