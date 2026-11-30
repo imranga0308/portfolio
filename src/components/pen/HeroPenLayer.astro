@@ -4,11 +4,7 @@ import paths from "../../data/generated/pen-paths.json";
 const { hero } = paths;
 ---
 
-<script
-  id="hero-pen-config"
-  type="application/json"
-  set:html={JSON.stringify({ strokes: hero.strokes, elbowV: hero.elbowV, elbowH: hero.elbowH })}
-/>
+<script id="hero-pen-config" type="application/json" set:html={JSON.stringify({ strokes: hero.strokes })} />
 <svg
   id="hero-pen-svg"
   class="pen-layer pen-stage"

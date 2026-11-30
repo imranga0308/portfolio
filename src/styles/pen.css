@@ -125,14 +125,15 @@ html.marked-up body {
 
 @media (prefers-reduced-motion: no-preference) {
   .pen-stroke.animate {
-    stroke-dasharray: var(--pen-len, 1000);
-    stroke-dashoffset: var(--pen-len, 1000);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
     animation: pen-draw var(--pen-dur, 400ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--pen-delay, 0ms) forwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pen-stroke.animate {
+    stroke-dasharray: none;
     stroke-dashoffset: 0;
   }
 }
