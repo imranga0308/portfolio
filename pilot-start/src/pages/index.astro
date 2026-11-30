@@ -1,0 +1,29 @@
+---
+import BoardLayout from "../layouts/BoardLayout.astro";
+import { hasStartHtml, readStartBodyHtml, readBoardCssExtra } from "../lib/board-import";
+
+const hasBoard = hasStartHtml();
+const bodyHtml = readStartBodyHtml();
+const extraCss = readBoardCssExtra();
+const stub = import.meta.env.PILOT_BOARD_STUB === "true" || process.env.PILOT_BOARD_STUB === "1";
+---
+
+<BoardLayout title="Start" hasBoard={hasBoard}>
+  {extraCss && <style is:inline set:html={extraCss} />}
+  {hasBoard && bodyHtml ? (
+    <div class="board-mount" data-board-region="start" set:html={bodyHtml} />
+  ) : (
+    <section class="board-import" data-board-region="start" aria-labelledby="import-title">
+      <h1 id="import-title" class="board-status">Pilot Start — board sources required</h1>
+      <p class="visually-hidden">
+        Locked copy and layout are not rendered until reference/board/start.html is present. This page
+        is infrastructure only; it does not invent portfolio copy.
+      </p>
+      {stub ? (
+        <p class="board-status">PILOT_BOARD_STUB build. Run sync-board, then rebuild for fidelity.</p>
+      ) : (
+        <pre>npm run sync-board{"\n"}npm run build</pre>
+      )}
+    </section>
+  )}
+</BoardLayout>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+reference/board/*.html
+reference/board/*.css
+reference/board/*.js
+reference/board/*.md
+reference/board/png/
+!reference/board/README.md
