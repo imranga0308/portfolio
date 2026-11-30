@@ -1,0 +1,27 @@
+name: Site
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save playwright-core axe-core
+      - run: npx playwright install --with-deps chromium
+      - name: Preview and axe
+        run: |
+          npx astro preview --host 127.0.0.1 --port 4321 > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:4321/ && break
+            sleep 1
+          done
+          node scripts/a11y.mjs

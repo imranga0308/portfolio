@@ -1,0 +1,20 @@
+---
+import Markers from "./Markers.astro";
+
+interface Props {
+  text: string;
+  person: string;
+  markers?: string[];
+}
+
+const { text, person, markers = [] } = Astro.props;
+---
+
+<figure class="quote">
+  <p class="kicker">From a colleague</p>
+  <blockquote>
+    <p>{text}</p>
+  </blockquote>
+  <figcaption>{person}</figcaption>
+  <Markers items={markers} />
+</figure>

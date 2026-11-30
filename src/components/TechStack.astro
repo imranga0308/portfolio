@@ -1,0 +1,27 @@
+---
+import { toolsIn, type Tool } from "../data/stack";
+
+interface Props {
+  text?: string;
+  items?: Tool[];
+  compact?: boolean;
+}
+
+const { text = "", items, compact = false } = Astro.props;
+const list = items ?? toolsIn(text);
+---
+
+<ul class:list={["stack-list", { compact }]}>
+  {
+    list.map((tool, index) => (
+      <li class="stack-item" data-id={tool.id} style={`--brand: ${tool.brand}; --i: ${index}`}>
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path fill="currentColor" d={tool.path} />
+          </svg>
+        </span>
+        <span class="stack-label">{tool.label}</span>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,5 @@
+---
+import { SITE_MODE } from "../config";
+---
+
+{SITE_MODE !== "preview" && <slot />}

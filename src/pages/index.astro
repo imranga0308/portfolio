@@ -1,0 +1,204 @@
+---
+import Base from "../layouts/Base.astro";
+import CopyEmail from "../components/CopyEmail.astro";
+import HiddenInPreview from "../components/HiddenInPreview.astro";
+import Marker from "../components/Marker.astro";
+import Markers from "../components/Markers.astro";
+import Plate from "../components/Plate.astro";
+import Quote from "../components/Quote.astro";
+import { EMAIL } from "../config";
+import { careerSegments } from "../lib/career";
+import { homeStudies } from "../data/cases";
+
+const career = careerSegments();
+---
+
+<Base
+  title="Java Backend Developer in Bengaluru: Spring Boot and SQL"
+  description="Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24 work at entomo and Accutive FinTech, plus websites and fixed-price Java projects."
+  path="/"
+  ogFile="home"
+  ogAlt="Hand me the whole problem. I analyse it, build it, and take it live."
+>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>
+          <span>Hand me the whole problem. I analyse it, build it, and take it live.</span>
+          <span class="hero-rule" aria-hidden="true"></span>
+          <span class="keyword">Rangaswamy H, Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24.</span>
+        </h1>
+        <div class="hero-doors">
+          <a class="door" href="/work">
+            <span class="door-kicker">Hiring a Java backend engineer?</span>
+            <span class="door-title">Résumé and case studies</span>
+          </a>
+          <a class="door" href="/services">
+            <span class="door-kicker">Need a website for your business?</span>
+            <span class="door-title">Websites and prices</span>
+          </a>
+        </div>
+        <p class="lede">
+          I start by finding out who the customers are, what already exists, and what it will cost to build. I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. On People 2.0, a legacy revamp, I worked with stakeholders, QA, developers, product, data engineering and Customer Success on workflows from requirements through go-live.
+        </p>
+        <p class="meta hero-mail">
+          <a href="https://www.linkedin.com/in/rangaswamyh/">LinkedIn</a>
+          · <CopyEmail email={EMAIL} />
+        </p>
+        <HiddenInPreview>
+          <Marker text="[NEED: Résumé (PDF). The file has not been supplied.]" />
+        </HiddenInPreview>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Backend case studies</h2>
+      <ul class="work-list">
+        {
+          homeStudies.map((study, index) => (
+            <li class="work-row">
+              <p class="numeral">Nº {String(index + 1).padStart(2, "0")}</p>
+              <div class="problem">
+                <h3>
+                  <a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>
+                    {study.title}
+                  </a>
+                </h3>
+                <p class="col-label">Problem</p>
+                <p>{study.problem}</p>
+              </div>
+              <div class="built">
+                <p class="col-label">What I built</p>
+                <p>{study.built}</p>
+                <p class="meta">{[study.stack, study.when].filter(Boolean).join(" · ")}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href="/work">All case studies</a></p>
+    </section>
+
+    <section class="section" id="how-i-work">
+      <h2>How I work before I write code</h2>
+      <p>
+        I try to understand the people it is for, what already exists, and the right way to deliver it. I call this product thinking, and I'm still getting better at it.
+      </p>
+      <Marker text="[CONFIRM: &quot;I call this product thinking, and I'm still getting better at it&quot; is the wording you want. If you would rather not name product thinking on the site, drop that sentence and keep the five steps.]" />
+      <ol class="steps">
+        <li>
+          <h3>Understand the customer</h3>
+          <p>I start by asking who we are building for, and what they need to do. For a website that means the people who will use the site. For a product at work, it means the users the work is meant to help, and I do this with the team.</p>
+          <Marker text="[CONFIRM: this is a fair description of your part on People 2.0, done with product, stakeholders and Customer Success, not on your own.]" />
+        </li>
+        <li>
+          <h3>Study the market</h3>
+          <p>I look at what already exists: similar products or sites, what others have tried, and what is missing. The point is to see the options before we pick one.</p>
+          <Marker text="[CONFIRM: you do this as a regular step, not only on the two website projects.]" />
+        </li>
+        <li>
+          <h3>Shape the features</h3>
+          <p>From that, I write down the features that would actually help those customers, and I set aside the ones that would not. I check this with the client or the team before I design or build.</p>
+        </li>
+        <li>
+          <h3>Estimate cost and route</h3>
+          <p>I look at the technical options, what each would cost to build, and a reliable way to deliver it. Then I propose a route and a price, or a plan the team can work from.</p>
+        </li>
+        <li>
+          <h3>Ship and measure impact</h3>
+          <p>I build it, take it live, and stay to see how it's used.</p>
+          <Marker text="[NEED: impact figures Ranga can publish. He measures impact, and has not given numbers yet.]" />
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>From colleagues</h2>
+      <div class="quotes">
+        <Quote
+          text={'"He doesn\'t just build software; he analyses, questions, and refines every component."'}
+          person="Balaji Gopal, Solution Architect, who managed me"
+          markers={["[CONFIRM: company, and that he is happy to be quoted publicly]"]}
+        />
+        <Quote
+          text={'"His ability to stay calm under pressure and deliver high-quality work consistently."'}
+          person="Nidhi Shetty, QA Lead"
+          markers={["[CONFIRM: company, and permission to quote]"]}
+        />
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="career-heading">
+      <h2 id="career-heading">Where I've worked</h2>
+      <div class="career-grid career-scale" style={`--cols: ${career.columns}`}>
+        <div class="career-bar" aria-hidden="true">
+          {career.segments.map((segment) => <span class:list={["seg", segment.outlined ? "outlined" : "solid"]} />)}
+        </div>
+        <ol class="career-labels">
+          {
+            career.segments.map((segment) => (
+              <li>
+                <span class:list={["seg", "seg-key", segment.outlined ? "outlined" : "solid"]} aria-hidden="true" />
+                {segment.narrow && <span class="leader" aria-hidden="true" />}
+                <p class="name">{segment.name}</p>
+                {segment.outlined && <p class="meta">{segment.detail}</p>}
+                <p class="meta">{segment.dates}</p>
+                <Markers items={segment.markers} />
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p><a href="/about">The full career</a></p>
+    </section>
+
+    <section class="section" id="websites">
+      <h2 class="h-sub">Websites for businesses</h2>
+      <p>
+        Outside work hours I build websites for small businesses, take on a few fixed-price Java projects, and run Java Talent Network, the community I founded.
+      </p>
+      <Marker text="[CONFIRM G1: moonlighting and IP clearance]" />
+      <div class="plates">
+        <div class="plate-wide">
+          <Plate
+            id="jtn"
+            alt="Screenshot of javatalentnetwork.com. Headline: How Java Talent Network Works. Button: Follow."
+            liveHref="https://javatalentnetwork.com/"
+            liveLabel="Open javatalentnetwork.com"
+            caption="Java Talent Network. The website for the community I founded."
+            captionHref="/beyond/java-talent-network-website"
+            frameLabel="JAVATALENTNETWORK.COM · 2026"
+          />
+          <p>Founder. The website for the community I founded.</p>
+        </div>
+        <div class="plate-narrow">
+          <Plate
+            id="reva"
+            alt="Screenshot of revapackaging.com. Headline: Paper and cotton, made to the same standard. Button: Start a project."
+            liveHref="https://revapackaging.com/"
+            liveLabel="Open revapackaging.com"
+            caption="Reva Packaging. A website for a Bengaluru maker of cotton and paper bags."
+            captionHref="/beyond/reva-packaging-website"
+            frameLabel="REVAPACKAGING.COM · 2026"
+            tag="Client site"
+          />
+          <p>Client. A website for a Bengaluru maker of cotton and paper bags.</p>
+        </div>
+      </div>
+      <ul class="service-lines">
+        <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>
+        <li><a href="/services/sql-performance-tuning">Spring Boot SQL performance tuning, from $450</a></li>
+        <li><a href="/services/website-development-bangalore">Business website with on-page SEO, from ₹40,000 or $900</a></li>
+        <li><a href="/services/website-care-and-seo">Monthly website care, from ₹5,000 or $150 a month</a></li>
+      </ul>
+      <p><a href="/services">All services and prices</a></p>
+      <p><a href="/beyond">Websites for businesses</a></p>
+    </section>
+
+    <section class="section">
+      <h2>Got a Spring Boot system or a website to fix?</h2>
+      <p>Email me the problem in a few lines.</p>
+      <p><a class="btn btn-ink" href="/contact">Contact</a></p>
+    </section>
+  </div>
+</Base>

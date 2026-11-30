@@ -1,0 +1,36 @@
+---
+import Marker from "../../components/Marker.astro";
+import ServiceFrame from "../../components/ServiceFrame.astro";
+import { websiteRows } from "../../data/prices";
+---
+
+<ServiceFrame
+  title="Website Developer in Bangalore, from ₹40,000 | Rangaswamy H"
+  description="Business websites with on-page Google SEO, from ₹40,000 ($900): requirements, design, build, sitemap and Search Console. Live examples. Based in Bengaluru."
+  path="/services/website-development-bangalore"
+  h1="Website developer in Bengaluru (Bangalore) for small businesses"
+  crumb="Business website with SEO"
+  ogAlt="Website developer in Bengaluru (Bangalore) for small businesses, from INR 40,000"
+  caption="Website options"
+  deliveryLabel="Delivery"
+  rows={websiteRows}
+  schemaName="Business website with on-page SEO"
+  serviceType="Business website design and on-page SEO"
+  schemaDescription="Requirements, design, build and on-page Google SEO for a small business website."
+  catalogName="Website options"
+  area="india"
+>
+  <p slot="intro">
+    The work starts with who your customers are, what they need to do, and what they already search for. From that I shape the pages, then I design, build and add on-page Google SEO: a title and description on every page, a sitemap, and Search Console set up. Search Console is a free Google tool that shows how many people find your site and what they searched for. You own the domain and hosting. Two live examples are the Reva Packaging website and the Java Talent Network website.
+  </p>
+  <h2>What is not included</h2>
+  <p>Logo and branding, photography, long copywriting unless agreed, online payments, ranking guarantees, link building, and hosting or domain fees.</p>
+  <p>Indian prices are for businesses in India hiring me directly. USD prices are for clients abroad.</p>
+  <Marker text="[CONFIRM: that is the intended reason for two price lists]" />
+  <h2>Contact</h2>
+  <p><a href="/contact">Email</a>, and WhatsApp</p>
+  <Marker text="[NEED: Ranga decides whether to publish a WhatsApp number, or a call line]" />
+  <p>
+    Proof: <a href="/beyond/reva-packaging-website">Reva Packaging website</a>, <a href="/beyond/java-talent-network-website">Java Talent Network website</a>
+  </p>
+</ServiceFrame>

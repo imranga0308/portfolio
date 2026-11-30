@@ -1,0 +1,44 @@
+---
+import { EMAIL } from "../config";
+
+const updated = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+}).format(new Date());
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Rangaswamy H, Java backend developer in Bengaluru.</p>
+    <p class="meta privacy-note">No cookies or tracking. Emails you send are used only to reply.</p>
+    <nav class="footer-grid" aria-label="Footer">
+      <div>
+        <h2>Career</h2>
+        <ul>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Websites for businesses</h2>
+        <ul>
+          <li><a href="/beyond#websites">Websites</a></li>
+          <li><a href="/beyond/java-talent-network-community">Java Talent Network</a></li>
+          <li><a href="/services">Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`mailto:${EMAIL}?subject=Project%20enquiry`}>Email</a></li>
+          <li><a href="https://www.linkedin.com/in/rangaswamyh/">LinkedIn</a></li>
+          <li><a href="https://github.com/imranga0308">GitHub</a></li>
+          <li><a href="https://topmate.io/rangaswamy_h">Topmate</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="colophon">Set in Newsreader and Familjen Grotesk. Built by hand with Astro. Updated {updated}.</p>
+  </div>
+</footer>

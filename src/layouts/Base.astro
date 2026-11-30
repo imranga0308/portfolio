@@ -1,0 +1,123 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_MODE, canonical } from "../config";
+import { baseGraph, jsonLdScript } from "../lib/schema";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogFile: string;
+  ogAlt: string;
+  ogType?: "website" | "article";
+  pine?: boolean;
+  robots?: string;
+  extraGraph?: object[];
+}
+
+const {
+  title,
+  description,
+  path,
+  ogFile,
+  ogAlt,
+  ogType = "website",
+  pine = false,
+  robots,
+  extraGraph = [],
+} = Astro.props;
+
+const url = canonical(path);
+const image = canonical(`/og/${ogFile}.jpg`);
+const robotsContent = robots ?? (SITE_MODE === "staging" ? "noindex, nofollow" : "index, follow");
+const graph = jsonLdScript(baseGraph(extraGraph));
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1A17" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Rangaswamy H" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <script type="application/ld+json" set:html={graph} />
+  </head>
+  <body class:list={[{ "page-pine": pine }]}>
+    <Header path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      function initFlip() {
+        document.querySelectorAll("[data-flip]").forEach((node) => {
+          const btn = node as HTMLButtonElement;
+          btn.addEventListener("click", () => {
+            const root = btn.closest("[data-plate]");
+            if (!root) return;
+            const next = btn.getAttribute("aria-pressed") !== "true";
+            btn.setAttribute("aria-pressed", String(next));
+            btn.textContent = next ? "Show the site" : "Show how Google lists it";
+            root.classList.toggle("show-google", next);
+          });
+        });
+      }
+
+      function initCopy() {
+        const btn = document.querySelector("[data-copy]");
+        if (!(btn instanceof HTMLButtonElement)) return;
+        const live = btn.parentElement?.querySelector("[data-copy-status]") || document.getElementById("copy-status");
+        btn.addEventListener("click", async () => {
+          const value = btn.getAttribute("data-copy") || "";
+          try {
+            await navigator.clipboard.writeText(value);
+          } catch {
+            const input = document.createElement("textarea");
+            input.value = value;
+            input.setAttribute("readonly", "");
+            input.style.position = "absolute";
+            input.style.left = "-9999px";
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand("copy");
+            input.remove();
+          }
+          if (live) {
+            live.textContent = "";
+            live.textContent = "Copied";
+          }
+        });
+      }
+
+      initFlip();
+      initCopy();
+    </script>
+  </body>
+</html>

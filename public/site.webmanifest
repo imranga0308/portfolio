@@ -1,0 +1,22 @@
+{
+  "name": "Rangaswamy H",
+  "short_name": "Ranga H",
+  "description": "Java backend developer in Bengaluru. Spring Boot, SQL, Temenos T24.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F2EA",
+  "theme_color": "#F5F2EA",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

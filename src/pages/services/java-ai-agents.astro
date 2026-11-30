@@ -1,0 +1,36 @@
+---
+import Marker from "../../components/Marker.astro";
+import ServiceFrame from "../../components/ServiceFrame.astro";
+import { agentRows, inrCard } from "../../data/prices";
+---
+
+<ServiceFrame
+  title="Java AI Agent Prototype for Spring Boot from $700"
+  description="A small AI agent that runs inside your Spring Boot service, built in Java. Prototype work from $700, with a design note and a README."
+  path="/services/java-ai-agents"
+  h1="Java AI agent prototype"
+  crumb="Java AI agent prototype"
+  ogAlt="Java AI agent prototype, from $700"
+  caption="Java AI agent options"
+  deliveryLabel="Delivery"
+  rows={agentRows}
+  schemaName="Java AI agent prototype"
+  serviceType="Java AI agent prototype for Spring Boot"
+  schemaDescription="A small AI agent that runs inside a Spring Boot service, built in Java as prototype work."
+  catalogName="Java AI agent options"
+  area="world"
+>
+  <Fragment slot="intro">
+    <p>
+      A small agent that runs inside a Spring Boot service, using Spring AI or LangChain4j, so you don't have to operate a separate Python system. I'm still learning this area, so I offer it as prototype work. Sold as a prototype.
+    </p>
+    <Marker text="[CONFIRM: Spring AI and LangChain4j as the named tools.]" />
+  </Fragment>
+  <p>Price in INR:</p>
+  <Marker text={inrCard} />
+  <Marker text="[NEED: one working Java agent demo on GitHub to link from here. Until it exists, keep this page out of the nav and the sitemap, and show it only from /services.]" />
+  <h2>What is not included</h2>
+  <p>Training a model, accuracy guarantees, multi-agent platforms. You bring your own model keys.</p>
+  <h2>How to start</h2>
+  <p><a href="/contact">Email me what the agent should do</a>.</p>
+</ServiceFrame>
