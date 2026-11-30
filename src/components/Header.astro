@@ -7,20 +7,30 @@ const { path } = Astro.props;
 
 const links = [
   { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/beyond", label: "Beyond the day job" },
-  { href: "/contact", label: "Contact" },
 ];
 
 function current(href: string) {
+  if (href === "/contact") return path === "/contact";
   return path === href || path.startsWith(`${href}/`);
 }
+
+const contactCurrent = current("/contact");
 ---
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <nav aria-label="Primary">
+  <div class="wrap header-row">
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      Menu
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
       <ul class="nav-list">
         {
           links.map((link) => (
@@ -31,8 +41,25 @@ function current(href: string) {
             </li>
           ))
         }
-        <li class="nav-cta"><a class="btn btn-ink" href="/contact">Contact me</a></li>
+        <li class="nav-cta">
+          <a class="btn btn-ink" href="/contact" aria-current={contactCurrent ? "page" : undefined}>Contact</a>
+        </li>
       </ul>
     </nav>
   </div>
 </header>
+<script>
+  const header = document.querySelector(".site-header");
+  const toggle = header?.querySelector<HTMLButtonElement>(".nav-toggle");
+  const nav = header?.querySelector<HTMLElement>("#primary-nav");
+  toggle?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("is-open") ?? false;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      toggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>

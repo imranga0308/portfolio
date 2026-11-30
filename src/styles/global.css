@@ -7,6 +7,14 @@
 }
 
 @font-face {
+  font-family: Newsreader;
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Familjen Grotesk";
   src: url("/fonts/familjen-grotesk.woff2") format("woff2");
   font-weight: 400 600;
@@ -128,6 +136,59 @@ img {
   background: var(--bg);
   border-bottom: 1px solid var(--hair);
   font-family: var(--font-ui);
+}
+
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.primary-nav {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .primary-nav:not(.is-open) .nav-list > li:not(.nav-cta) {
+    display: none;
+  }
+
+  .primary-nav:not(.is-open) .nav-cta {
+    margin-left: 0;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .primary-nav.is-open .nav-list > li {
+    display: list-item;
+  }
 }
 
 .nav-list {
@@ -310,6 +371,17 @@ li > a {
   font-family: var(--font-ui);
 }
 
+.hero .keyword {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
 .keyword {
   display: block;
   margin-top: 16px;
@@ -344,6 +416,48 @@ li > a {
 .hero {
   display: grid;
   gap: 28px;
+}
+
+.hero-doors {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 8px;
+}
+
+@media (min-width: 640px) {
+  .hero-doors {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  padding: 14px 16px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.door:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+
+.door-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.door-title {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .hero-index,
@@ -467,12 +581,38 @@ li > a {
 }
 
 @media (max-width: 719px) {
+  .career-grid {
+    gap: 12px;
+  }
+
   .career-bar {
-    display: none;
+    display: grid;
+    height: 6px;
+    gap: 2px;
+  }
+
+  .career-bar .seg {
+    height: 6px;
   }
 
   .career-labels {
-    grid-template-columns: 1fr;
+    grid-template-columns: var(--cols);
+    gap: 4px;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .career-labels .name {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .career-labels .meta {
+    font-size: 0.7rem;
+  }
+
+  .seg-key {
+    display: none;
   }
 }
 
@@ -564,8 +704,15 @@ li > a {
 }
 
 .quote blockquote p {
+  font-style: italic;
   text-indent: -0.42em;
   hanging-punctuation: first allow-end last;
+}
+
+em,
+i,
+cite {
+  font-style: italic;
 }
 
 .plates {
@@ -747,8 +894,8 @@ li > a {
 
 .marker {
   background: var(--surface);
-  color: var(--ink);
-  border: 1px dashed var(--rust);
+  color: var(--muted);
+  border: 1px dashed var(--hair);
   padding: 10px 12px;
   margin: 8px 0 16px;
   max-width: var(--measure);
@@ -757,9 +904,34 @@ li > a {
   line-height: 1.45;
 }
 
+.marker-inline {
+  display: inline;
+  padding: 2px 6px;
+  margin: 0 2px;
+}
+
 .marker::before {
   content: "TBC ";
   font-weight: 600;
+  color: var(--ink);
+}
+
+strong,
+b {
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.timeline-date {
+  font-family: var(--font-ui);
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.timeline-block {
+  border-top: 1px solid var(--hair);
+  padding: 24px 0 8px;
 }
 
 table.prices {
@@ -1012,15 +1184,15 @@ table.prices caption {
 
   .hero .keyword,
   .hero .lede,
-  .hero .actions,
+  .hero .hero-doors,
   .hero .marker,
   .hero .hero-mail {
     animation: rise 400ms var(--ease) both;
   }
 
   .hero .keyword { animation-delay: 40ms; }
-  .hero .lede { animation-delay: 80ms; }
-  .hero .actions { animation-delay: 120ms; }
+  .hero .hero-doors { animation-delay: 80ms; }
+  .hero .lede { animation-delay: 120ms; }
   .hero .marker { animation-delay: 160ms; }
   .hero .hero-mail { animation-delay: 200ms; }
 }
@@ -1082,5 +1254,54 @@ table.prices caption {
 
   @view-transition {
     navigation: none;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #333;
+    --hair: #999;
+  }
+
+  body {
+    font-size: 12pt;
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header,
+  .footer,
+  .skip,
+  .nav-toggle,
+  .reading-progress,
+  .copy-btn {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+
+  a[href^="http"]::after,
+  a[href^="/"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-ui);
+    font-size: 0.85em;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  a[href^="mailto"]::after {
+    content: none;
+  }
+
+  .hero-doors,
+  .plates,
+  .frame img {
+    break-inside: avoid;
   }
 }

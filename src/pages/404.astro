@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { EMAIL } from "../config";
 ---
 
 <Base
@@ -16,6 +17,11 @@ import Base from "../layouts/Base.astro";
     <ul class="service-lines">
       <li><a href="/">Home</a></li>
       <li><a href="/work">Work</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
+    <p class="meta">
+      If a link brought you here, email <a href={`mailto:${EMAIL}?subject=Broken%20link`}>{EMAIL}</a> and I'll fix it.
+    </p>
   </div>
 </Base>

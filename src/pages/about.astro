@@ -32,7 +32,7 @@ const profile = {
     <p class="lede">
       Software Engineer at Accutive FinTech since June 2025, after three years at entomo in Bengaluru. I studied electrical engineering, and I started Java out of curiosity.
     </p>
-    <p>Each version is a job or a stage of my career. The side branch at the end covers what I do outside the day job.</p>
+    <p>A dated timeline of jobs and stages. The side branch at the end covers what I do outside the day job.</p>
     <p>Download my CV (PDF)</p>
     <Marker text="[CONFIRM: does Ranga want a CV link, and supply the file]" />
     <Marker text="[NEED: a photo with alt text if Ranga wants one]" />
@@ -46,26 +46,11 @@ const profile = {
         <li><a href="#colleagues">Colleagues</a></li>
       </ul>
     </nav>
-    <nav class="version-index" aria-label="Versions">
-      <ol>
-        <li><a href="#v4.0">v4.0</a></li>
-        <li><a href="#v3.0">v3.0</a></li>
-        <li><a href="#v2.0">v2.0</a></li>
-        <li><a href="#v1.5">v1.5</a></li>
-        <li><a href="#v1.0">v1.0</a></li>
-        <li><a href="#v0.9">v0.9</a></li>
-        <li><a href="#v0.1">v0.1</a></li>
-      </ol>
-    </nav>
-
-    <div class="changelog" id="career">
+    <div class="timeline changelog" id="career">
       {
         versions.map((version) => (
-          <section class="version" id={`v${version.id}`}>
-            <h2>
-              <span class="ver">{version.number}</span>
-              <span class="role">{version.role}</span>
-            </h2>
+          <section class="timeline-block" id={`v${version.id}`}>
+            <h2 class="timeline-date">{version.role}</h2>
             <Markers items={version.markers} />
             {version.items.map((entry) => (
               <Entry entry={entry} />
@@ -73,11 +58,8 @@ const profile = {
           </section>
         ))
       }
-      <section class="version">
-        <h2>
-          <span class="ver">{across.number}</span>
-          <span class="role">{across.role}</span>
-        </h2>
+      <section class="timeline-block">
+        <h2 class="timeline-date">{across.role}</h2>
         {across.items.map((entry) => <Entry entry={entry} />)}
       </section>
       <section id="colleagues">
@@ -105,11 +87,8 @@ const profile = {
       </section>
       {
         early.map((version) => (
-          <section class="version" id={`v${version.id}`}>
-            <h2>
-              <span class="ver">{version.number}</span>
-              <span class="role">{version.role}</span>
-            </h2>
+          <section class="timeline-block" id={`v${version.id}`}>
+            <h2 class="timeline-date">{version.role}</h2>
             <Markers items={version.markers} />
             {version.items.map((entry) => (
               <Entry entry={entry} />
@@ -120,14 +99,11 @@ const profile = {
     </div>
 
     <div class="side" id="side-branch">
-      <h2>Side branch: beyond the day job</h2>
+      <h2>Side branch: websites for businesses</h2>
       {
         branches.map((version) => (
-          <section class="version">
-            <h2>
-              <span class="ver">{version.number}</span>
-              <span class="role">{version.role}</span>
-            </h2>
+          <section class="timeline-block">
+            <h2 class="timeline-date">{version.role}</h2>
             {version.items.map((entry) => (
               <Entry entry={entry} />
             ))}

@@ -1,33 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import CopyEmail from "../components/CopyEmail.astro";
+import HiddenInPreview from "../components/HiddenInPreview.astro";
 import Marker from "../components/Marker.astro";
 import Markers from "../components/Markers.astro";
 import Plate from "../components/Plate.astro";
 import Quote from "../components/Quote.astro";
-import TechStack from "../components/TechStack.astro";
 import { EMAIL } from "../config";
 import { careerSegments } from "../lib/career";
 import { homeStudies } from "../data/cases";
 
 const career = careerSegments();
-const proof = [
-  {
-    href: "/work/workflow-backend-spring-boot",
-    title: "People 2.0",
-    text: "I start by understanding who the work is for, then I turn that into requirements and a plan. For People 2.0, a revamp of legacy code, I took each workflow from requirements analysis through an impact assessment to a development plan before I built it, working with the team.",
-  },
-  {
-    href: "/work/spring-boot-3-upgrade-case-study",
-    title: "Spring Boot upgrade proof of concept",
-    text: "For the Spring Boot upgrade proof of concept, I began with a risk and impact assessment and passed the findings to the architecture discussions.",
-  },
-  {
-    href: "/work/temenos-t24-data-discovery",
-    title: "Temenos T24 data discovery",
-    text: "Research and development at Accutive FinTech on finding what is stored in Temenos T24 databases, across 113,000+ tables in the schema.",
-  },
-];
 ---
 
 <Base
@@ -45,96 +28,28 @@ const proof = [
           <span class="hero-rule" aria-hidden="true"></span>
           <span class="keyword">Rangaswamy H, Java backend developer in Bengaluru. Spring Boot, SQL and Temenos T24.</span>
         </h1>
+        <div class="hero-doors">
+          <a class="door" href="/work">
+            <span class="door-kicker">Hiring a Java backend engineer?</span>
+            <span class="door-title">Résumé and case studies</span>
+          </a>
+          <a class="door" href="/services">
+            <span class="door-kicker">Need a website for your business?</span>
+            <span class="door-title">Websites and prices</span>
+          </a>
+        </div>
         <p class="lede">
-          I start by finding out who the customers are, what already exists, and what it will cost to build. I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. The product is People 2.0, a legacy revamp I worked on with stakeholders, QA, developers, product, data engineering and Customer Success. It is the first case study.
+          I start by finding out who the customers are, what already exists, and what it will cost to build. I've been a software engineer since April 2022: Product Engineer to Senior Software Engineer at entomo, now Software Engineer at Accutive FinTech. On People 2.0, a legacy revamp, I worked with stakeholders, QA, developers, product, data engineering and Customer Success on workflows from requirements through go-live.
         </p>
-        <div class="actions">
-          <a class="btn btn-ink" href="/work">Case studies</a>
+        <p class="meta hero-mail">
           <a href="https://www.linkedin.com/in/rangaswamyh/">LinkedIn</a>
-          <a href="/services">Hire me for a project</a>
-        </div>
-        <Marker text="[NEED: Résumé (PDF). The file has not been supplied.]" />
-        <p class="meta hero-mail"><CopyEmail email={EMAIL} /></p>
+          · <CopyEmail email={EMAIL} />
+        </p>
+        <HiddenInPreview>
+          <Marker text="[NEED: Résumé (PDF). The file has not been supplied.]" />
+        </HiddenInPreview>
       </div>
-      <ol class="hero-index">
-        {
-          homeStudies.map((study, index) => (
-            <li>
-              <a href={study.href}>
-                <span class="hero-num">Nº {String(index + 1).padStart(2, "0")}</span>
-                <span>{study.title}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
     </div>
-
-    <section class="section">
-      <h2>Where I've worked</h2>
-      <div class="career-grid career-scale" style={`--cols: ${career.columns}`}>
-        <div class="career-bar" aria-hidden="true">
-          {career.segments.map((segment) => <span class:list={["seg", segment.outlined ? "outlined" : "solid"]} />)}
-        </div>
-        <ol class="career-labels">
-          {
-            career.segments.map((segment) => (
-              <li>
-                <span class:list={["seg", "seg-key", segment.outlined ? "outlined" : "solid"]} aria-hidden="true" />
-                {segment.narrow && <span class="leader" aria-hidden="true" />}
-                <p class="name">{segment.name}</p>
-                {segment.outlined && <p class="meta">{segment.detail}</p>}
-                <p class="meta">{segment.dates}</p>
-                <Markers items={segment.markers} />
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row">
-          <div>
-            <p class="name">Accutive FinTech</p>
-            <p class="meta">June 2025 to now</p>
-          </div>
-          <div>
-            <p>Software Engineer</p>
-            <p>Remote, for a California-based company</p>
-            <Marker text="[CONFIRM: wording]" />
-            <p>Since July 2026 the main technical owner of the Temenos T24 data discovery research.</p>
-          </div>
-        </div>
-        <div class="ledger-row">
-          <div>
-            <p class="name">entomo</p>
-            <p class="meta">April 2022 to May 2025</p>
-          </div>
-          <div>
-            <p>Product Engineer, then Software Engineer, then Senior Software Engineer</p>
-            <p>
-              I worked on the Change Management module and other core modules, built the People 2.0 backend, tuned workflows and SQL, and led the Spring Boot upgrade proof of concept.
-            </p>
-            <Marker text="[CONFIRM: module name]" />
-          </div>
-        </div>
-        <div class="ledger-row">
-          <div>
-            <p class="name">Safe Power Consultants</p>
-            <p class="meta">December 2020 to March 2022</p>
-          </div>
-          <div>
-            <p>Before Java</p>
-            <Marker text="[CONFIRM: say &quot;power systems&quot;? LinkedIn only says pre-Java career and an electrical and electronics background.]" />
-          </div>
-        </div>
-      </div>
-      <p><a href="/about">The full career</a></p>
-    </section>
-
-    <section class="section" aria-labelledby="stack-heading">
-      <h2 id="stack-heading">Tools I use</h2>
-      <TechStack text="Java, Spring Boot, REST APIs, Oracle, SQL Server, GitHub, Astro, Search Console" />
-    </section>
 
     <section class="section">
       <h2>Backend case studies</h2>
@@ -144,7 +59,11 @@ const proof = [
             <li class="work-row">
               <p class="numeral">Nº {String(index + 1).padStart(2, "0")}</p>
               <div class="problem">
-                <h3><a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>{study.title}</a></h3>
+                <h3>
+                  <a href={study.href} style={`view-transition-name: ${study.href.split("/").pop()}`}>
+                    {study.title}
+                  </a>
+                </h3>
                 <p class="col-label">Problem</p>
                 <p>{study.problem}</p>
               </div>
@@ -160,23 +79,11 @@ const proof = [
       <p><a href="/work">All case studies</a></p>
     </section>
 
-    <section class="section">
-      <h2>What I bring</h2>
-      <ul class="proof">
-        {
-          proof.map((item) => (
-            <li>
-              <a href={item.href}>{item.title}</a>
-              <p>{item.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
     <section class="section" id="how-i-work">
       <h2>How I work before I write code</h2>
-      <p>The work starts before anyone writes code. I try to understand the people it is for, what already exists, and the best way to deliver it. I call this product thinking, and I'm still getting better at it.</p>
+      <p>
+        I try to understand the people it is for, what already exists, and the right way to deliver it. I call this product thinking, and I'm still getting better at it.
+      </p>
       <Marker text="[CONFIRM: &quot;I call this product thinking, and I'm still getting better at it&quot; is the wording you want. If you would rather not name product thinking on the site, drop that sentence and keep the five steps.]" />
       <ol class="steps">
         <li>
@@ -221,8 +128,32 @@ const proof = [
       </div>
     </section>
 
-    <section class="section" id="beyond">
-      <h2 class="h-sub">Beyond the day job</h2>
+    <section class="section" aria-labelledby="career-heading">
+      <h2 id="career-heading">Where I've worked</h2>
+      <div class="career-grid career-scale" style={`--cols: ${career.columns}`}>
+        <div class="career-bar" aria-hidden="true">
+          {career.segments.map((segment) => <span class:list={["seg", segment.outlined ? "outlined" : "solid"]} />)}
+        </div>
+        <ol class="career-labels">
+          {
+            career.segments.map((segment) => (
+              <li>
+                <span class:list={["seg", "seg-key", segment.outlined ? "outlined" : "solid"]} aria-hidden="true" />
+                {segment.narrow && <span class="leader" aria-hidden="true" />}
+                <p class="name">{segment.name}</p>
+                {segment.outlined && <p class="meta">{segment.detail}</p>}
+                <p class="meta">{segment.dates}</p>
+                <Markers items={segment.markers} />
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p><a href="/about">The full career</a></p>
+    </section>
+
+    <section class="section" id="websites">
+      <h2 class="h-sub">Websites for businesses</h2>
       <p>
         Outside work hours I build websites for small businesses, take on a few fixed-price Java projects, and run Java Talent Network, the community I founded.
       </p>
@@ -261,13 +192,13 @@ const proof = [
         <li><a href="/services/website-care-and-seo">Monthly website care, from ₹5,000 or $150 a month</a></li>
       </ul>
       <p><a href="/services">All services and prices</a></p>
-      <p><a href="/beyond">Beyond the day job</a></p>
+      <p><a href="/beyond">Websites for businesses</a></p>
     </section>
 
     <section class="section">
       <h2>Got a Spring Boot system or a website to fix?</h2>
       <p>Email me the problem in a few lines.</p>
-      <p><a class="btn btn-ink" href="/contact">Contact me</a></p>
+      <p><a class="btn btn-ink" href="/contact">Contact</a></p>
     </section>
   </div>
 </Base>

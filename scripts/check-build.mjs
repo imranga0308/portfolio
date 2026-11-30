@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const mode = process.argv[2] === "production" ? "production" : "staging";
+const arg = process.argv[2];
+const mode =
+  arg === "production" ? "production" : arg === "preview" ? "preview" : "staging";
 const dist = new URL("../dist/", import.meta.url).pathname;
 const failures = [];
 
@@ -45,6 +47,7 @@ const expected = [
   "contact.html",
   "404.html",
   "sitemap.xml",
+  "site.webmanifest",
 ];
 
 for (const relative of expected) {
@@ -64,6 +67,9 @@ const hero = "Hand me the whole problem. I analyse it, build it, and take it liv
 const home = readFileSync(join(dist, "index.html"), "utf8");
 if (!home.includes(hero)) failures.push("hero line missing");
 if ((home.match(/<h1[\s>]/g) || []).length !== 1) failures.push("home h1 count");
+if (!home.includes("Hiring a Java backend engineer?")) failures.push("home hero door missing");
+if (home.includes("What I bring")) failures.push("What I bring still on home");
+if (home.includes("the best way to deliver")) failures.push('home still says "best way"');
 
 for (const phrase of ["single-handedly", "on my own", "only developer", "five years of Java"]) {
   if (html.toLowerCase().includes(phrase)) failures.push(`banned phrase: ${phrase}`);
@@ -89,6 +95,10 @@ const needCount = html.split("[NEED").length - 1;
 if (mode === "production") {
   if (confirmCount || needCount) failures.push(`markers remain: ${confirmCount} CONFIRM, ${needCount} NEED`);
   if (html.includes("noindex")) failures.push("production pages are noindex");
+} else if (mode === "preview") {
+  if (confirmCount || needCount) failures.push(`preview build still has markers: ${confirmCount} CONFIRM, ${needCount} NEED`);
+  if (html.includes('class="marker"')) failures.push("preview build shipped marker boxes");
+  if (home.includes("Hiring for a role?")) failures.push("preview contact still shows role block");
 } else {
   if (confirmCount < 1 || needCount < 1) failures.push("staging build is missing markers");
   if (!home.includes('name="robots" content="noindex, nofollow"')) failures.push("staging home is missing noindex");
@@ -96,8 +106,13 @@ if (mode === "production") {
 
 const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
 if (sitemap.includes("java-ai-agents")) failures.push("Java AI agent page is in the sitemap");
+if (sitemap.includes("spring-boot-sql-performance-tuning")) failures.push("Faster Backends is in the sitemap");
 if (!sitemap.includes("https://DOMAIN/")) failures.push("sitemap is missing DOMAIN");
 if (!sitemap.includes("spring-boot-3-upgrade")) failures.push("sitemap is missing a service URL");
+if (/<lastmod>/.test(sitemap)) failures.push("sitemap still has lastmod");
+
+const vercel = readFileSync(join(dist, "..", "vercel.json"), "utf8");
+if (mode !== "staging" && !vercel.includes("Content-Security-Policy")) failures.push("production vercel.json missing CSP");
 
 const fontDir = new URL("../public/fonts/", import.meta.url).pathname;
 const fontBytes = ["newsreader.woff2", "familjen-grotesk.woff2"].reduce(
@@ -105,10 +120,14 @@ const fontBytes = ["newsreader.woff2", "familjen-grotesk.woff2"].reduce(
   0,
 );
 if (fontBytes > 110 * 1024) failures.push(`fonts are ${fontBytes} bytes`);
+if (!statSync(join(fontDir, "newsreader-italic.woff2")).size) failures.push("newsreader italic missing");
+if (!files.some((file) => file.endsWith("fonts/newsreader-italic.woff2"))) failures.push("dist missing newsreader italic");
 
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
 
-console.log(`check-build ${mode} ok. markers CONFIRM ${confirmCount}, NEED ${needCount}. fonts ${fontBytes} bytes.`);
+console.log(
+  `check-build ${mode} ok. markers CONFIRM ${confirmCount}, NEED ${needCount}. fonts ${fontBytes} bytes.`,
+);

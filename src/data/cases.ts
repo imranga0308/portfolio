@@ -541,13 +541,4 @@ export const homeStudies = [
     stack: "Java, Apache MetaModel, JDBC, SQL Server, Oracle, Maven, Liquibase",
     when: "Since July 2026",
   },
-  {
-    href: "/work/spring-boot-sql-performance-tuning",
-    title: "Faster Backends",
-    text: "Workflow and SQL query optimisation across a Java and Spring Boot backend at entomo.",
-    problem: "Slow workflows and SQL on a Java and Spring Boot backend at entomo.",
-    built: "Workflow and SQL query optimisation.",
-    stack: "Java, Spring Boot, SQL",
-    when: "",
-  },
 ];

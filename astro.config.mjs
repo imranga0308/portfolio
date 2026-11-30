@@ -1,6 +1,8 @@
 import { defineConfig } from "astro/config";
 
-const siteMode = process.env.SITE_MODE === "production" ? "production" : "staging";
+const raw = process.env.SITE_MODE;
+const siteMode =
+  raw === "production" ? "production" : raw === "preview" ? "preview" : "staging";
 
 export default defineConfig({
   site: "https://DOMAIN",

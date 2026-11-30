@@ -208,12 +208,22 @@ const extra = [
     <ul class="pager">
       {study.prev && (
         <li>
-          <a href={study.prev.href}>Previous: {study.prev.title}</a>
+          <a
+            href={study.prev.href}
+            style={`view-transition-name: ${study.prev.href.split("/").pop()}`}
+          >
+            Previous: {study.prev.title}
+          </a>
         </li>
       )}
       {study.next && (
         <li>
-          <a href={study.next.href}>Next: {study.next.title}</a>
+          <a
+            href={study.next.href}
+            style={`view-transition-name: ${study.next.href.split("/").pop()}`}
+          >
+            Next: {study.next.title}
+          </a>
         </li>
       )}
     </ul>

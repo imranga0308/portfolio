@@ -1,7 +1,7 @@
 /** Change this one line when the domain is chosen. Canonical URLs and JSON-LD read it from here. */
 export const DOMAIN = "DOMAIN";
 
-export const SITE_MODE: "staging" | "production" = __SITE_MODE__;
+export const SITE_MODE: "staging" | "preview" | "production" = __SITE_MODE__;
 
 export const EMAIL = "rangaswamy1998@gmail.com";
 

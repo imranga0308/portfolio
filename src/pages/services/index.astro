@@ -2,12 +2,11 @@
 import Base from "../../layouts/Base.astro";
 import Marker from "../../components/Marker.astro";
 import PriceTable from "../../components/PriceTable.astro";
-import { G1, agentRows, careRows, sqlRows, upgradeRows, websiteRows, type PriceRow } from "../../data/prices";
+import { G1, careRows, sqlRows, upgradeRows, websiteRows, type PriceRow } from "../../data/prices";
 
 const starts: PriceRow[] = [
   { ...upgradeRows[0], option: "Spring Boot 2 to 3 upgrade audit", price: "From $500", href: "/services/spring-boot-3-upgrade" },
   { ...sqlRows[0], option: "Spring Boot SQL performance tuning", price: "From $450", href: "/services/sql-performance-tuning" },
-  { ...agentRows[0], option: "Java AI agent prototype", price: "From $700", href: "/services/java-ai-agents" },
   { ...websiteRows[0], option: "Business website with on-page SEO", price: "From ₹40,000 ($900)", href: "/services/website-development-bangalore", markers: [] },
   { ...careRows[0], option: "Monthly website care", price: "From ₹5,000 ($150) a month", href: "/services/website-care-and-seo" },
 ];
@@ -15,23 +14,20 @@ const starts: PriceRow[] = [
 
 <Base
   title="Java and Website Services with Fixed Prices | Rangaswamy H"
-  description="Five fixed-price services: Spring Boot upgrade audits, SQL tuning, Java AI agent prototypes, business websites with SEO and monthly care. USD and INR."
+  description="Fixed-price services: Spring Boot upgrade audits, SQL tuning, business websites with SEO and monthly care. USD and INR."
   path="/services"
   ogFile="services"
   ogAlt="Freelance Java and website services"
 >
   <div class="wrap">
     <h1>Freelance Java and website services</h1>
-    <p>Before I quote a fixed price I look at who the customers are, what already exists, the features that would help, and what it will cost to build. Once that scope is clear, the price is fixed. Five services, each on its own page. Delivery times assume about 15 hours a week.</p>
+    <p>Before I quote a fixed price I look at who the customers are, what already exists, the features that would help, and what it will cost to build. Once that scope is clear, the price is fixed. Each service is on its own page. Delivery times assume about 15 hours a week.</p>
     <p><a href="/#how-i-work">How I work before I write code</a> is also on the home page.</p>
-    <p>I work evenings India time: US East mornings, UK and EU afternoons.</p>
-    <Marker text="[CONFIRM hours: Ranga's real hours, and whether weekends are open]" />
     <Marker text={G1} />
     <PriceTable caption="Starting prices" deliveryLabel="Delivery" rows={starts} />
     <ul class="service-lines">
       <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>
       <li><a href="/services/sql-performance-tuning">Spring Boot SQL performance tuning, from $450</a></li>
-      <li><a href="/services/java-ai-agents">Java AI agent prototype, from $700</a></li>
       <li><a href="/services/website-development-bangalore">Business website with on-page SEO, from ₹40,000 or $900</a></li>
       <li><a href="/services/website-care-and-seo">Monthly website care, from ₹5,000 or $150 a month</a></li>
     </ul>

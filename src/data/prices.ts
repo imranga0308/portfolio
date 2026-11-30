@@ -21,24 +21,6 @@ export const upgradeRows: PriceRow[] = [
     amount: "500",
     currency: "USD",
   },
-  {
-    option: "Small upgrade",
-    price: "$1,800",
-    delivery: "18 days",
-    includes: "The audit, plus the upgrade of one scoped module, checked against your tests.",
-    offerName: "Small upgrade (18 days)",
-    amount: "1800",
-    currency: "USD",
-  },
-  {
-    option: "Multi-module upgrade",
-    price: "$3,800",
-    delivery: "28 days",
-    includes: "A larger upgrade across several modules, with a written report.",
-    offerName: "Multi-module upgrade (28 days)",
-    amount: "3800",
-    currency: "USD",
-  },
 ];
 
 export const sqlRows: PriceRow[] = [
