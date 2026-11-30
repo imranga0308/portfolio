@@ -1,0 +1,37 @@
+:root {
+  --paper: #f5f2ea;
+  --ink: #1e1e1c;
+  --pencil: #5f5b54;
+  --career: #1c5592;
+  --work: #0e6b66;
+  --services: #8a5a00;
+  --live: #256b35;
+  --sticky: #ffe9a8;
+  --resume: #ffd9b8;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --stroke: 2px;
+  --radius-card: 2px;
+  --font-body: "Familjen Grotesk", system-ui, sans-serif;
+  --font-hand: "Kalam", "Segoe Print", cursive;
+  --text-min: 14px;
+  --line-body: 1.45;
+  --tap-min: 24px;
+  --tap-link-min: 44px;
+  --board-drift-max: 6px;
+  --pencil-radius: 150px;
+  --pencil-opacity-max: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --board-drift-max: 0px;
+    --pencil-opacity-max: 0.4;
+  }
+}

@@ -1,0 +1,37 @@
+---
+import "../styles/board.css";
+
+interface Props {
+  title: string;
+  hasBoard: boolean;
+}
+
+const { title, hasBoard } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class:list={["board", { "board--missing": !hasBoard }]} data-region="start">
+      <div class="board-dots" aria-hidden="true"></div>
+      <div class="board-pencil" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="presentation">
+          <path d="M4 28 L12 8 L24 20 L8 28 Z" />
+          <path d="M12 8 L20 4" />
+        </svg>
+      </div>
+      <main id="main" class="board-inner">
+        <slot />
+      </main>
+    </div>
+    <script src="/ranga/scripts/board.js" defer></script>
+  </body>
+</html>
