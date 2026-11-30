@@ -1,0 +1,23 @@
+---
+import Markers from "./Markers.astro";
+import type { Entry } from "../data/about";
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+---
+
+<p class="entry">
+  <span class={`tag tag-${entry.tag.toLowerCase()}`}>{entry.tag}</span>
+  {
+    entry.parts.map((part, index) => (
+      <>
+        {index > 0 ? " " : " "}
+        {part.href ? <a href={part.href}>{part.text}</a> : part.text}
+      </>
+    ))
+  }
+</p>
+<Markers items={entry.markers} />

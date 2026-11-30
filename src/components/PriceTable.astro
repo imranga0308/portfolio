@@ -1,0 +1,41 @@
+---
+import Markers from "./Markers.astro";
+import type { PriceRow } from "../data/prices";
+
+interface Props {
+  caption: string;
+  deliveryLabel: string;
+  rows: PriceRow[];
+}
+
+const { caption, deliveryLabel, rows } = Astro.props;
+---
+
+<table class="prices">
+  <caption>{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Price</th>
+      <th scope="col">Option</th>
+      <th scope="col">{deliveryLabel}</th>
+      <th scope="col">What you get</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <td class="price" data-label="Price">{row.price}</td>
+          <th class="option" scope="row" data-label="Option">
+            {row.href ? <a href={row.href}>{row.option}</a> : row.option}
+          </th>
+          <td data-label={deliveryLabel}>{row.delivery}</td>
+          <td data-label="What you get">
+            {row.includes}
+            <Markers items={row.markers} />
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

@@ -1,0 +1,17 @@
+---
+import paths from "../../data/generated/pen-paths.json";
+
+const { hero } = paths;
+---
+
+<script id="hero-pen-config" type="application/json" set:html={JSON.stringify({ strokes: hero.strokes })} />
+<svg
+  id="hero-pen-svg"
+  class="pen-layer pen-stage"
+  width="0"
+  height="0"
+  viewBox="0 0 0 0"
+  aria-hidden="true"
+  focusable="false"
+/>
+<script src="/hero-pen.js" defer></script>

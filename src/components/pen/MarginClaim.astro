@@ -1,0 +1,32 @@
+---
+import paths from "../../data/generated/pen-paths.json";
+
+interface Props {
+  id: string;
+  text: string;
+  why: string;
+}
+
+const { id, text, why } = Astro.props;
+const { bracket } = paths;
+---
+
+<div class="margin-claim-wrap">
+  <button type="button" class="margin-claim" id={id} aria-expanded="false" aria-controls={`${id}-why`} data-claim>
+    <svg
+      class="pen-bracket"
+      width={bracket.width}
+      height={bracket.height}
+      viewBox="0 0 20 52"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path class="pen-stroke" d={bracket.d} />
+    </svg>
+    <span class="margin-claim-text lede">{text}</span>
+  </button>
+  <p class="margin-claim-note pen-hand" id={`${id}-why`} hidden>
+    {why}
+  </p>
+</div>

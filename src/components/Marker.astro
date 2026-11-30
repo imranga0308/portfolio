@@ -1,0 +1,23 @@
+---
+import { SITE_MODE } from "../config";
+
+interface Props {
+  text: string;
+  inline?: boolean;
+}
+
+const { text, inline = false } = Astro.props;
+
+if (SITE_MODE === "production") {
+  throw new Error(`Production build blocked by marker: ${text}`);
+}
+---
+
+{
+  SITE_MODE === "staging" &&
+    (inline ? (
+      <span class="marker marker-inline" role="note">{text}</span>
+    ) : (
+      <p class="marker" role="note">{text}</p>
+    ))
+}

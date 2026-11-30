@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import Marker from "../../components/Marker.astro";
+import PriceTable from "../../components/PriceTable.astro";
+import { G1, careRows, sqlRows, upgradeRows, websiteRows, type PriceRow } from "../../data/prices";
+
+const starts: PriceRow[] = [
+  { ...upgradeRows[0], option: "Spring Boot 2 to 3 upgrade audit", price: "From $500", href: "/services/spring-boot-3-upgrade" },
+  { ...sqlRows[0], option: "Spring Boot SQL performance tuning", price: "From $450", href: "/services/sql-performance-tuning" },
+  { ...websiteRows[0], option: "Business website with on-page SEO", price: "From ₹40,000 ($900)", href: "/services/website-development-bangalore", markers: [] },
+  { ...careRows[0], option: "Monthly website care", price: "From ₹5,000 ($150) a month", href: "/services/website-care-and-seo" },
+];
+---
+
+<Base
+  title="Java and Website Services with Fixed Prices | Rangaswamy H"
+  description="Fixed-price services: Spring Boot upgrade audits, SQL tuning, business websites with SEO and monthly care. USD and INR."
+  path="/services"
+  ogFile="services"
+  ogAlt="Freelance Java and website services"
+>
+  <div class="wrap">
+    <h1>Freelance Java and website services</h1>
+    <p>Before I quote a fixed price I look at who the customers are, what already exists, the features that would help, and what it will cost to build. Once that scope is clear, the price is fixed. Each service is on its own page. Delivery times assume about 15 hours a week.</p>
+    <p><a href="/#how-i-work">How I work before I write code</a> is also on the home page.</p>
+    <Marker text={G1} />
+    <PriceTable caption="Starting prices" deliveryLabel="Delivery" rows={starts} />
+    <ul class="service-lines">
+      <li><a href="/services/spring-boot-3-upgrade">Spring Boot 2 to 3 upgrade audit, from $500</a></li>
+      <li><a href="/services/sql-performance-tuning">Spring Boot SQL performance tuning, from $450</a></li>
+      <li><a href="/services/website-development-bangalore">Business website with on-page SEO, from ₹40,000 or $900</a></li>
+      <li><a href="/services/website-care-and-seo">Monthly website care, from ₹5,000 or $150 a month</a></li>
+    </ul>
+    <Marker text="[NEED: an INR price card for the Java services, if Indian buyers should see them. The profiles file only has INR prices for websites and care.]" />
+
+    <section class="section">
+      <h2>How I handle your code and data</h2>
+      <p>No code, data or names from any client are published without your written yes.</p>
+      <Marker text="[CONFIRM: Ranga agrees to this line.]" />
+    </section>
+    <section class="section">
+      <h2>Availability</h2>
+      <Marker text="[NEED: hours per week, how many engagements at a time, and the earliest start date.]" />
+    </section>
+    <section class="section">
+      <h2>Terms</h2>
+      <Marker text="[NEED: milestone split (for example half and half, only if Ranga agrees), who invoices and in which currency, who owns the code on payment, and whether an NDA is welcome.]" />
+      <p>Payments go through milestones.</p>
+      <Marker text="[CONFIRM: show the hourly rate only on request, or on a retainer page.]" />
+    </section>
+  </div>
+</Base>

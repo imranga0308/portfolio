@@ -1,0 +1,259 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import MarginClaim from "./pen/MarginClaim.astro";
+import PeopleMigration from "./pen/PeopleMigration.astro";
+import Marker from "./Marker.astro";
+import Markers from "./Markers.astro";
+import Plate from "./Plate.astro";
+import TechStack from "./TechStack.astro";
+import type { CaseStudy } from "../data/cases";
+import { beyondCases, workCases } from "../data/cases";
+import { toolsIn } from "../data/stack";
+import { breadcrumbNode, creativeNode } from "../lib/schema";
+
+interface Props {
+  study: CaseStudy & {
+    prev?: { href: string; title: string };
+    next?: { href: string; title: string };
+  };
+  parent: { href: string; name: string };
+}
+
+const { study, parent } = Astro.props;
+const path = `${parent.href}/${study.slug}`;
+const markedUp = study.slug === "workflow-backend-spring-boot";
+const depthMarker = "[NEED: 2-4 sentences per stage: situation, what I did, why]";
+const list = study.area === "work" ? workCases : beyondCases;
+const position = list.findIndex((item) => item.slug === study.slug) + 1;
+const words = [
+  study.h1,
+  ...study.summary,
+  ...(study.preface?.body ?? []),
+  ...study.stages.map((stage) => `${stage.heading ?? ""} ${stage.body ?? ""}`),
+  study.hard?.body ?? "",
+]
+  .join(" ")
+  .split(/\s+/)
+  .filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 200));
+const stackText = study.facts
+  .filter((fact) => fact.label === "Stack" && fact.text)
+  .map((fact) => fact.text)
+  .join(" ");
+const badges = toolsIn(stackText);
+const stageId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const extra = [
+  breadcrumbNode([
+    { name: parent.name, path: parent.href },
+    { name: study.crumb, path },
+  ]),
+  creativeNode({
+    path,
+    name: study.creativeName,
+    about: study.creativeAbout,
+    dateCreated: study.dateCreated,
+    workExample: study.workExample,
+  }),
+];
+---
+
+<Base
+  title={study.seoTitle}
+  description={study.description}
+  path={path}
+  ogFile={study.slug}
+  ogAlt={study.h1}
+  ogType="article"
+  extraGraph={extra}
+  markedUp={markedUp}
+>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <article class="wrap case">
+    <Breadcrumb items={[{ name: parent.name, href: parent.href }, { name: study.crumb }]} />
+    <p class="read-line">
+      Nº {String(position).padStart(2, "0")} of {String(list.length).padStart(2, "0")} · {minutes} min read
+    </p>
+    <div class="case-top">
+      <h1 style={`view-transition-name: ${study.slug}`}>{study.h1}</h1>
+      {
+        markedUp ? (
+          <>
+            <p class="lede">
+              The backend for the WorkWise workflows in entomo&apos;s People 2.0 product.
+            </p>
+            <MarginClaim
+              id="claim-legacy"
+              text="It was a revamp of legacy code."
+              why="Legacy WorkWise workflows in People 2.0"
+            />
+            <MarginClaim
+              id="claim-months"
+              text="I took the workflows from requirements analysis through the Java build, data migration and go-live in eight months, then supported them in production."
+              why="From requirements analysis through go-live"
+            />
+            <MarginClaim
+              id="claim-team"
+              text="I worked with stakeholders, QA, developers, product, data engineering and Customer Success."
+              why="Stakeholders, QA, product, data engineering"
+            />
+          </>
+        ) : (
+          study.summary.map((paragraph) => (
+            <div class="case-block">
+              <p class="lede">{paragraph}</p>
+            </div>
+          ))
+        )
+      }
+    </div>
+    {markedUp && <PeopleMigration />}
+    <div class="facts">
+      <dl>
+        {
+          study.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>
+                {fact.href ? (
+                  <a href={fact.href} target={fact.external ? "_blank" : undefined} rel={fact.external ? "noopener" : undefined}>
+                    {fact.text}
+                    {fact.external && <span class="visually-hidden"> (opens in a new tab)</span>}
+                  </a>
+                ) : (
+                  fact.text
+                )}
+                <Markers items={fact.markers} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    {badges.length > 0 && <TechStack items={badges} compact={true} />}
+    {
+      study.plate && study.plateAlt && study.liveHref && study.liveLabel && (
+        <div class="section">
+          <Plate
+            id={study.plate}
+            alt={study.plateAlt}
+            liveHref={study.liveHref}
+            liveLabel={study.liveLabel}
+            heading="h2"
+            sizes="(min-width: 720px) 720px, 100vw"
+            tag={study.plate === "reva" ? "Client site" : undefined}
+          />
+        </div>
+      )
+    }
+    {
+      study.preface && (
+        <section class="section">
+          <div class="case-block">
+            <div>
+              <h2>{study.preface.heading}</h2>
+              {study.preface.body.map((paragraph) => <p>{paragraph}</p>)}
+              <Markers items={study.preface.markers} />
+            </div>
+            {
+              study.preface.aside && (
+                <aside class="margin-note">
+                  <p class="note-desk"><span class="note-num">01</span>{study.preface.aside}</p>
+                  <details class="note-mobile">
+                    <summary><span class="note-num">01</span> Note</summary>
+                    <p>{study.preface.aside}</p>
+                  </details>
+                </aside>
+              )
+            }
+          </div>
+        </section>
+      )
+    }
+    <ol class="stages">
+      {
+        study.stages.map((stage, index) => (
+          <li id={`stage-${stageId(stage.name)}`}>
+            <div class="case-block">
+              <div>
+                <p class="eyebrow">{String(index + 1).padStart(2, "0")} · {stage.name}</p>
+                <h2>{stage.heading ?? stage.name}</h2>
+                {stage.body && <p>{stage.body}</p>}
+                <Markers items={stage.markers} />
+                {study.slug === "workflow-backend-spring-boot" && (!stage.body || stage.body.length < 280) && (
+                  <Marker text={depthMarker} />
+                )}
+              </div>
+              {
+                stage.aside && (
+                  <aside class="margin-note">
+                    <p class="note-desk"><span class="note-num">{String(index + 1).padStart(2, "0")}</span>{stage.aside}</p>
+                    <details class="note-mobile">
+                      <summary><span class="note-num">{String(index + 1).padStart(2, "0")}</span> Note</summary>
+                      <p>{stage.aside}</p>
+                    </details>
+                  </aside>
+                )
+              }
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    {study.afterStages && <p>{study.afterStages}</p>}
+    {
+      study.hard && (
+        <section class="section">
+          <h2>What was hard</h2>
+          <p>{study.hard.body}</p>
+          <Markers items={study.hard.markers} />
+        </section>
+      )
+    }
+    {
+      study.metrics && (
+        <p>
+          {study.metrics.text}
+          <Markers items={study.metrics.markers} />
+        </p>
+      )
+    }
+    {
+      study.notes?.map((note) => (
+        <p>
+          {note.text}
+          <Markers items={note.markers} />
+        </p>
+      ))
+    }
+    {
+      study.hire && (
+        <p>
+          Hire me for this: <a href={study.hire.href}>{study.hire.title}</a>
+        </p>
+      )
+    }
+    <ul class="pager">
+      {study.prev && (
+        <li>
+          <a
+            href={study.prev.href}
+            style={`view-transition-name: ${study.prev.href.split("/").pop()}`}
+          >
+            Previous: {study.prev.title}
+          </a>
+        </li>
+      )}
+      {study.next && (
+        <li>
+          <a
+            href={study.next.href}
+            style={`view-transition-name: ${study.next.href.split("/").pop()}`}
+          >
+            Next: {study.next.title}
+          </a>
+        </li>
+      )}
+    </ul>
+  </article>
+</Base>
